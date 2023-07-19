@@ -1,0 +1,4 @@
+/snap/clion/235/bin/cmake/linux/x64/bin/cmake -DCMAKE_BUILD_TYPE=Debug -DCMAKE_MAKE_PROGRAM=/snap/clion/235/bin/ninja/linux/x64/ninja -G Ninja -S /home/neumalev/Uni/fourthsemester/OSY/hw02 -B /home/neumalev/Uni/fourthsemester/OSY/hw02/cmake-build-debug
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /home/neumalev/Uni/fourthsemester/OSY/hw02/cmake-build-debug
