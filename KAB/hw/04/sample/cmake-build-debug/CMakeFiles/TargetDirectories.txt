@@ -1,0 +1,3 @@
+/home/neumalev/Uni/fourthsemester/KAB/hw04/sample/cmake-build-debug/CMakeFiles/sample.dir
+/home/neumalev/Uni/fourthsemester/KAB/hw04/sample/cmake-build-debug/CMakeFiles/edit_cache.dir
+/home/neumalev/Uni/fourthsemester/KAB/hw04/sample/cmake-build-debug/CMakeFiles/rebuild_cache.dir
