@@ -1,0 +1,1 @@
+/usr/bin/c++  -g -pedantic -Wall -Wextra -Wno-long-long  -g CMakeFiles/prep5_bst.dir/prep5_bst.cpp.o -o prep5_bst 

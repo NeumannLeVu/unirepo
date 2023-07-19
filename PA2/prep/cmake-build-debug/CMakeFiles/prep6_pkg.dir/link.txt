@@ -1,0 +1,1 @@
+/usr/bin/c++  -g -pedantic -Wall -Wextra -Wno-long-long  -g CMakeFiles/prep6_pkg.dir/prep6_pkg.cpp.o -o prep6_pkg 

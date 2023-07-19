@@ -1,0 +1,1 @@
+/usr/bin/c++  -g -pedantic -Wall -Wextra -Wno-long-long  -g CMakeFiles/prep3_hash.dir/prep3_hash.cpp.o -o prep3_hash 

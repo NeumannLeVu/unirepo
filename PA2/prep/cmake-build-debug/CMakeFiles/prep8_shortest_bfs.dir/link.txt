@@ -1,0 +1,1 @@
+/usr/bin/c++  -g -pedantic -Wall -Wextra -Wno-long-long  -g CMakeFiles/prep8_shortest_bfs.dir/prep8_shortest_bfs.cpp.o -o prep8_shortest_bfs 

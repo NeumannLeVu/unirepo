@@ -1,0 +1,1 @@
+/usr/bin/c++  -g -pedantic -Wall -Wextra -Wno-long-long  -g CMakeFiles/prep7_rm_bst.dir/prep7_rm_bst.cpp.o -o prep7_rm_bst 

@@ -1,0 +1,1 @@
+/usr/bin/c++  -g -pedantic -Wall -Wextra -Wno-long-long  -g CMakeFiles/bfs_mhd_max_reach.dir/bfs_mhd_max_reach.cpp.o -o bfs_mhd_max_reach 

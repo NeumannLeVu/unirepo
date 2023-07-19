@@ -1,0 +1,1 @@
+/usr/bin/c++  -g -pedantic -Wall -Wextra -Wno-long-long  -g CMakeFiles/bfs_remaked.dir/bfs_remaked.cpp.o -o bfs_remaked 

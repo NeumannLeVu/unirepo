@@ -1,0 +1,4 @@
+C:\WINDOWS\system32\wsl.exe --distribution Ubuntu --exec /bin/bash -c "export CLION_IDE=TRUE && export JETBRAINS_IDE=TRUE && cd /home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug && /usr/bin/cmake -DCMAKE_BUILD_TYPE=Debug -G 'CodeBlocks - Unix Makefiles' -S /home/neumalev/Uni/secondsemestr/PA2/examprep -B /home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug"
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug

@@ -1,0 +1,222 @@
+{
+	"configurations" : 
+	[
+		{
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"jsonFile" : "directory-.-Debug-f5ebdc15457944623624.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.23"
+					},
+					"projectIndex" : 0,
+					"source" : ".",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						4,
+						5,
+						6,
+						7,
+						8,
+						9,
+						10,
+						11,
+						12,
+						13,
+						14,
+						15,
+						16,
+						17,
+						18
+					]
+				}
+			],
+			"name" : "Debug",
+			"projects" : 
+			[
+				{
+					"directoryIndexes" : 
+					[
+						0
+					],
+					"name" : "prep10_bfs_army",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						4,
+						5,
+						6,
+						7,
+						8,
+						9,
+						10,
+						11,
+						12,
+						13,
+						14,
+						15,
+						16,
+						17,
+						18
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 0,
+					"id" : "bfs::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-bfs-Debug-6908fe074ad7a30d2dec.json",
+					"name" : "bfs",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "bfs_mhd_transfers::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-bfs_mhd_transfers-Debug-37250de2b445c7b0f7a1.json",
+					"name" : "bfs_mhd_transfers",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "bfs_remaked::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-bfs_remaked-Debug-c48b2f1651344fc13ee9.json",
+					"name" : "bfs_remaked",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "bst_iterator::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-bst_iterator-Debug-56c019cc575eee117f0d.json",
+					"name" : "bst_iterator",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "bst_set::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-bst_set-Debug-578c68a33b4826df13c0.json",
+					"name" : "bst_set",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "examprep::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-examprep-Debug-380e59374f139ebfe2ad.json",
+					"name" : "examprep",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "hashatable::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-hashatable-Debug-90f65717097e7ca6755f.json",
+					"name" : "hashatable",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "prep10_bfs_army::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-prep10_bfs_army-Debug-69196a066046232f6187.json",
+					"name" : "prep10_bfs_army",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "prep1_letiste::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-prep1_letiste-Debug-90c242e6a5b4b68de2a6.json",
+					"name" : "prep1_letiste",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "prep2_mhd1::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-prep2_mhd1-Debug-7e4fc233b84491630ac1.json",
+					"name" : "prep2_mhd1",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "prep3_hash::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-prep3_hash-Debug-d3c086a6ab491e6a5e47.json",
+					"name" : "prep3_hash",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "prep4_bfs_hash::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-prep4_bfs_hash-Debug-9d53e7c24c39b8cf8c09.json",
+					"name" : "prep4_bfs_hash",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "prep5_bst::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-prep5_bst-Debug-5d44508720f13837338a.json",
+					"name" : "prep5_bst",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "prep6_pkg::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-prep6_pkg-Debug-806242fbac6bd776cbed.json",
+					"name" : "prep6_pkg",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "prep7_rm_bst::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-prep7_rm_bst-Debug-48ce0953f8180422618d.json",
+					"name" : "prep7_rm_bst",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "prep8_shortest_bfs::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-prep8_shortest_bfs-Debug-1f33fb55933026fca9e1.json",
+					"name" : "prep8_shortest_bfs",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "prep9_bst_iter_cpc_operator::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-prep9_bst_iter_cpc_operator-Debug-2c42a98a4df82c30e6b8.json",
+					"name" : "prep9_bst_iter_cpc_operator",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "test7::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-test7-Debug-89622e48247096030878.json",
+					"name" : "test7",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "test8::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-test8-Debug-103f1c0c418de20c557e.json",
+					"name" : "test8",
+					"projectIndex" : 0
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "/home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug",
+		"source" : "/home/neumalev/Uni/secondsemestr/PA2/examprep"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 4
+	}
+}

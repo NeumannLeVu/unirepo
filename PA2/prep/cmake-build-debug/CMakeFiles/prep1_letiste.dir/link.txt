@@ -1,0 +1,1 @@
+/usr/bin/c++  -g -pedantic -Wall -Wextra -Wno-long-long  -g CMakeFiles/prep1_letiste.dir/prep1_letiste.cpp.o -o prep1_letiste 

@@ -1,0 +1,1 @@
+/usr/bin/c++  -pedantic -Wall -Wextra -Wno-long-long  -g CMakeFiles/hashtable.dir/hashtable.cpp.o -o hashtable 

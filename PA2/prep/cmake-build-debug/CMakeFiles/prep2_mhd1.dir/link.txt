@@ -1,0 +1,1 @@
+/usr/bin/c++  -g -pedantic -Wall -Wextra -Wno-long-long  -g CMakeFiles/prep2_mhd1.dir/prep2_mhd1.cpp.o -o prep2_mhd1 

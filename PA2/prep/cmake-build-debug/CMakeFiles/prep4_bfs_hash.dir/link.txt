@@ -1,0 +1,1 @@
+/usr/bin/c++  -g -pedantic -Wall -Wextra -Wno-long-long  -g CMakeFiles/prep4_bfs_hash.dir/prep4_bfs_hash.cpp.o -o prep4_bfs_hash 

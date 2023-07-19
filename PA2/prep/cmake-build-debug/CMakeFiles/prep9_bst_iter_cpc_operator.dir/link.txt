@@ -1,0 +1,1 @@
+/usr/bin/c++  -g -pedantic -Wall -Wextra -Wno-long-long  -g CMakeFiles/prep9_bst_iter_cpc_operator.dir/prep9_bst_iter_cpc_operator.cpp.o -o prep9_bst_iter_cpc_operator 

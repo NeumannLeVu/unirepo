@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CodeBlocks_project_file>
+	<FileVersion major="1" minor="6"/>
+	<Project>
+		<Option title="bfs_mhd_transfers"/>
+		<Option makefile_is_custom="1"/>
+		<Option compiler="gcc"/>
+		<Option virtualFolders="CMake Files\;"/>
+		<Build>
+			<Target title="all">
+				<Option working_dir="/home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug"/>
+				<Option type="4"/>
+				<MakeCommands>
+					<Build command="/usr/bin/make -j8 -f &quot;/home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug/Makefile&quot;  VERBOSE=1 all"/>
+					<CompileFile command="/usr/bin/make -j8 -f &quot;/home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug/Makefile&quot;  VERBOSE=1 &quot;$file&quot;"/>
+					<Clean command="/usr/bin/make -j8 -f &quot;/home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug/Makefile&quot;  VERBOSE=1 clean"/>
+					<DistClean command="/usr/bin/make -j8 -f &quot;/home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug/Makefile&quot;  VERBOSE=1 clean"/>
+				</MakeCommands>
+			</Target>
+			<Target title="examprep">
+				<Option output="/home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug/examprep" prefix_auto="0" extension_auto="0"/>
+				<Option working_dir="/home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug"/>
+				<Option object_output="./"/>
+				<Option type="1"/>
+				<Option compiler="gcc"/>
+				<Compiler>
+					<Add directory="/usr/include/c++/9"/>
+					<Add directory="/usr/include/x86_64-linux-gnu/c++/9"/>
+					<Add directory="/usr/include/c++/9/backward"/>
+					<Add directory="/usr/lib/gcc/x86_64-linux-gnu/9/include"/>
+					<Add directory="/usr/local/include"/>
+					<Add directory="/usr/include/x86_64-linux-gnu"/>
+					<Add directory="/usr/include"/>
+				</Compiler>
+				<MakeCommands>
+					<Build command="/usr/bin/make -j8 -f &quot;/home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug/Makefile&quot;  VERBOSE=1 examprep"/>
+					<CompileFile command="/usr/bin/make -j8 -f &quot;/home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug/Makefile&quot;  VERBOSE=1 &quot;$file&quot;"/>
+					<Clean command="/usr/bin/make -j8 -f &quot;/home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug/Makefile&quot;  VERBOSE=1 clean"/>
+					<DistClean command="/usr/bin/make -j8 -f &quot;/home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug/Makefile&quot;  VERBOSE=1 clean"/>
+				</MakeCommands>
+			</Target>
+			<Target title="examprep/fast">
+				<Option output="/home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug/examprep" prefix_auto="0" extension_auto="0"/>
+				<Option working_dir="/home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug"/>
+				<Option object_output="./"/>
+				<Option type="1"/>
+				<Option compiler="gcc"/>
+				<Compiler>
+					<Add directory="/usr/include/c++/9"/>
+					<Add directory="/usr/include/x86_64-linux-gnu/c++/9"/>
+					<Add directory="/usr/include/c++/9/backward"/>
+					<Add directory="/usr/lib/gcc/x86_64-linux-gnu/9/include"/>
+					<Add directory="/usr/local/include"/>
+					<Add directory="/usr/include/x86_64-linux-gnu"/>
+					<Add directory="/usr/include"/>
+				</Compiler>
+				<MakeCommands>
+					<Build command="/usr/bin/make -j8 -f &quot;/home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug/Makefile&quot;  VERBOSE=1 examprep/fast"/>
+					<CompileFile command="/usr/bin/make -j8 -f &quot;/home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug/Makefile&quot;  VERBOSE=1 &quot;$file&quot;"/>
+					<Clean command="/usr/bin/make -j8 -f &quot;/home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug/Makefile&quot;  VERBOSE=1 clean"/>
+					<DistClean command="/usr/bin/make -j8 -f &quot;/home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug/Makefile&quot;  VERBOSE=1 clean"/>
+				</MakeCommands>
+			</Target>
+			<Target title="hashatable">
+				<Option output="/home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug/hashatable" prefix_auto="0" extension_auto="0"/>
+				<Option working_dir="/home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug"/>
+				<Option object_output="./"/>
+				<Option type="1"/>
+				<Option compiler="gcc"/>
+				<Compiler>
+					<Add directory="/usr/include/c++/9"/>
+					<Add directory="/usr/include/x86_64-linux-gnu/c++/9"/>
+					<Add directory="/usr/include/c++/9/backward"/>
+					<Add directory="/usr/lib/gcc/x86_64-linux-gnu/9/include"/>
+					<Add directory="/usr/local/include"/>
+					<Add directory="/usr/include/x86_64-linux-gnu"/>
+					<Add directory="/usr/include"/>
+				</Compiler>
+				<MakeCommands>
+					<Build command="/usr/bin/make -j8 -f &quot;/home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug/Makefile&quot;  VERBOSE=1 hashatable"/>
+					<CompileFile command="/usr/bin/make -j8 -f &quot;/home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug/Makefile&quot;  VERBOSE=1 &quot;$file&quot;"/>
+					<Clean command="/usr/bin/make -j8 -f &quot;/home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug/Makefile&quot;  VERBOSE=1 clean"/>
+					<DistClean command="/usr/bin/make -j8 -f &quot;/home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug/Makefile&quot;  VERBOSE=1 clean"/>
+				</MakeCommands>
+			</Target>
+			<Target title="hashatable/fast">
+				<Option output="/home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug/hashatable" prefix_auto="0" extension_auto="0"/>
+				<Option working_dir="/home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug"/>
+				<Option object_output="./"/>
+				<Option type="1"/>
+				<Option compiler="gcc"/>
+				<Compiler>
+					<Add directory="/usr/include/c++/9"/>
+					<Add directory="/usr/include/x86_64-linux-gnu/c++/9"/>
+					<Add directory="/usr/include/c++/9/backward"/>
+					<Add directory="/usr/lib/gcc/x86_64-linux-gnu/9/include"/>
+					<Add directory="/usr/local/include"/>
+					<Add directory="/usr/include/x86_64-linux-gnu"/>
+					<Add directory="/usr/include"/>
+				</Compiler>
+				<MakeCommands>
+					<Build command="/usr/bin/make -j8 -f &quot;/home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug/Makefile&quot;  VERBOSE=1 hashatable/fast"/>
+					<CompileFile command="/usr/bin/make -j8 -f &quot;/home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug/Makefile&quot;  VERBOSE=1 &quot;$file&quot;"/>
+					<Clean command="/usr/bin/make -j8 -f &quot;/home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug/Makefile&quot;  VERBOSE=1 clean"/>
+					<DistClean command="/usr/bin/make -j8 -f &quot;/home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug/Makefile&quot;  VERBOSE=1 clean"/>
+				</MakeCommands>
+			</Target>
+			<Target title="bfs">
+				<Option output="/home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug/bfs" prefix_auto="0" extension_auto="0"/>
+				<Option working_dir="/home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug"/>
+				<Option object_output="./"/>
+				<Option type="1"/>
+				<Option compiler="gcc"/>
+				<Compiler>
+					<Add directory="/usr/include/c++/9"/>
+					<Add directory="/usr/include/x86_64-linux-gnu/c++/9"/>
+					<Add directory="/usr/include/c++/9/backward"/>
+					<Add directory="/usr/lib/gcc/x86_64-linux-gnu/9/include"/>
+					<Add directory="/usr/local/include"/>
+					<Add directory="/usr/include/x86_64-linux-gnu"/>
+					<Add directory="/usr/include"/>
+				</Compiler>
+				<MakeCommands>
+					<Build command="/usr/bin/make -j8 -f &quot;/home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug/Makefile&quot;  VERBOSE=1 bfs"/>
+					<CompileFile command="/usr/bin/make -j8 -f &quot;/home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug/Makefile&quot;  VERBOSE=1 &quot;$file&quot;"/>
+					<Clean command="/usr/bin/make -j8 -f &quot;/home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug/Makefile&quot;  VERBOSE=1 clean"/>
+					<DistClean command="/usr/bin/make -j8 -f &quot;/home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug/Makefile&quot;  VERBOSE=1 clean"/>
+				</MakeCommands>
+			</Target>
+			<Target title="bfs/fast">
+				<Option output="/home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug/bfs" prefix_auto="0" extension_auto="0"/>
+				<Option working_dir="/home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug"/>
+				<Option object_output="./"/>
+				<Option type="1"/>
+				<Option compiler="gcc"/>
+				<Compiler>
+					<Add directory="/usr/include/c++/9"/>
+					<Add directory="/usr/include/x86_64-linux-gnu/c++/9"/>
+					<Add directory="/usr/include/c++/9/backward"/>
+					<Add directory="/usr/lib/gcc/x86_64-linux-gnu/9/include"/>
+					<Add directory="/usr/local/include"/>
+					<Add directory="/usr/include/x86_64-linux-gnu"/>
+					<Add directory="/usr/include"/>
+				</Compiler>
+				<MakeCommands>
+					<Build command="/usr/bin/make -j8 -f &quot;/home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug/Makefile&quot;  VERBOSE=1 bfs/fast"/>
+					<CompileFile command="/usr/bin/make -j8 -f &quot;/home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug/Makefile&quot;  VERBOSE=1 &quot;$file&quot;"/>
+					<Clean command="/usr/bin/make -j8 -f &quot;/home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug/Makefile&quot;  VERBOSE=1 clean"/>
+					<DistClean command="/usr/bin/make -j8 -f &quot;/home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug/Makefile&quot;  VERBOSE=1 clean"/>
+				</MakeCommands>
+			</Target>
+			<Target title="bfs_mhd_max_reach">
+				<Option output="/home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug/bfs_mhd_max_reach" prefix_auto="0" extension_auto="0"/>
+				<Option working_dir="/home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug"/>
+				<Option object_output="./"/>
+				<Option type="1"/>
+				<Option compiler="gcc"/>
+				<Compiler>
+					<Add directory="/usr/include/c++/9"/>
+					<Add directory="/usr/include/x86_64-linux-gnu/c++/9"/>
+					<Add directory="/usr/include/c++/9/backward"/>
+					<Add directory="/usr/lib/gcc/x86_64-linux-gnu/9/include"/>
+					<Add directory="/usr/local/include"/>
+					<Add directory="/usr/include/x86_64-linux-gnu"/>
+					<Add directory="/usr/include"/>
+				</Compiler>
+				<MakeCommands>
+					<Build command="/usr/bin/make -j8 -f &quot;/home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug/Makefile&quot;  VERBOSE=1 bfs_mhd_max_reach"/>
+					<CompileFile command="/usr/bin/make -j8 -f &quot;/home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug/Makefile&quot;  VERBOSE=1 &quot;$file&quot;"/>
+					<Clean command="/usr/bin/make -j8 -f &quot;/home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug/Makefile&quot;  VERBOSE=1 clean"/>
+					<DistClean command="/usr/bin/make -j8 -f &quot;/home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug/Makefile&quot;  VERBOSE=1 clean"/>
+				</MakeCommands>
+			</Target>
+			<Target title="bfs_mhd_max_reach/fast">
+				<Option output="/home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug/bfs_mhd_max_reach" prefix_auto="0" extension_auto="0"/>
+				<Option working_dir="/home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug"/>
+				<Option object_output="./"/>
+				<Option type="1"/>
+				<Option compiler="gcc"/>
+				<Compiler>
+					<Add directory="/usr/include/c++/9"/>
+					<Add directory="/usr/include/x86_64-linux-gnu/c++/9"/>
+					<Add directory="/usr/include/c++/9/backward"/>
+					<Add directory="/usr/lib/gcc/x86_64-linux-gnu/9/include"/>
+					<Add directory="/usr/local/include"/>
+					<Add directory="/usr/include/x86_64-linux-gnu"/>
+					<Add directory="/usr/include"/>
+				</Compiler>
+				<MakeCommands>
+					<Build command="/usr/bin/make -j8 -f &quot;/home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug/Makefile&quot;  VERBOSE=1 bfs_mhd_max_reach/fast"/>
+					<CompileFile command="/usr/bin/make -j8 -f &quot;/home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug/Makefile&quot;  VERBOSE=1 &quot;$file&quot;"/>
+					<Clean command="/usr/bin/make -j8 -f &quot;/home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug/Makefile&quot;  VERBOSE=1 clean"/>
+					<DistClean command="/usr/bin/make -j8 -f &quot;/home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug/Makefile&quot;  VERBOSE=1 clean"/>
+				</MakeCommands>
+			</Target>
+			<Target title="bfs_mhd_transfers">
+				<Option output="/home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug/bfs_mhd_transfers" prefix_auto="0" extension_auto="0"/>
+				<Option working_dir="/home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug"/>
+				<Option object_output="./"/>
+				<Option type="1"/>
+				<Option compiler="gcc"/>
+				<Compiler>
+					<Add directory="/usr/include/c++/9"/>
+					<Add directory="/usr/include/x86_64-linux-gnu/c++/9"/>
+					<Add directory="/usr/include/c++/9/backward"/>
+					<Add directory="/usr/lib/gcc/x86_64-linux-gnu/9/include"/>
+					<Add directory="/usr/local/include"/>
+					<Add directory="/usr/include/x86_64-linux-gnu"/>
+					<Add directory="/usr/include"/>
+				</Compiler>
+				<MakeCommands>
+					<Build command="/usr/bin/make -j8 -f &quot;/home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug/Makefile&quot;  VERBOSE=1 bfs_mhd_transfers"/>
+					<CompileFile command="/usr/bin/make -j8 -f &quot;/home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug/Makefile&quot;  VERBOSE=1 &quot;$file&quot;"/>
+					<Clean command="/usr/bin/make -j8 -f &quot;/home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug/Makefile&quot;  VERBOSE=1 clean"/>
+					<DistClean command="/usr/bin/make -j8 -f &quot;/home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug/Makefile&quot;  VERBOSE=1 clean"/>
+				</MakeCommands>
+			</Target>
+			<Target title="bfs_mhd_transfers/fast">
+				<Option output="/home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug/bfs_mhd_transfers" prefix_auto="0" extension_auto="0"/>
+				<Option working_dir="/home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug"/>
+				<Option object_output="./"/>
+				<Option type="1"/>
+				<Option compiler="gcc"/>
+				<Compiler>
+					<Add directory="/usr/include/c++/9"/>
+					<Add directory="/usr/include/x86_64-linux-gnu/c++/9"/>
+					<Add directory="/usr/include/c++/9/backward"/>
+					<Add directory="/usr/lib/gcc/x86_64-linux-gnu/9/include"/>
+					<Add directory="/usr/local/include"/>
+					<Add directory="/usr/include/x86_64-linux-gnu"/>
+					<Add directory="/usr/include"/>
+				</Compiler>
+				<MakeCommands>
+					<Build command="/usr/bin/make -j8 -f &quot;/home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug/Makefile&quot;  VERBOSE=1 bfs_mhd_transfers/fast"/>
+					<CompileFile command="/usr/bin/make -j8 -f &quot;/home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug/Makefile&quot;  VERBOSE=1 &quot;$file&quot;"/>
+					<Clean command="/usr/bin/make -j8 -f &quot;/home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug/Makefile&quot;  VERBOSE=1 clean"/>
+					<DistClean command="/usr/bin/make -j8 -f &quot;/home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug/Makefile&quot;  VERBOSE=1 clean"/>
+				</MakeCommands>
+			</Target>
+			<Target title="edit_cache">
+				<Option working_dir="/home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug"/>
+				<Option type="4"/>
+				<MakeCommands>
+					<Build command="/usr/bin/make -j8 -f &quot;/home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug/Makefile&quot;  VERBOSE=1 edit_cache"/>
+					<CompileFile command="/usr/bin/make -j8 -f &quot;/home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug/Makefile&quot;  VERBOSE=1 &quot;$file&quot;"/>
+					<Clean command="/usr/bin/make -j8 -f &quot;/home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug/Makefile&quot;  VERBOSE=1 clean"/>
+					<DistClean command="/usr/bin/make -j8 -f &quot;/home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug/Makefile&quot;  VERBOSE=1 clean"/>
+				</MakeCommands>
+			</Target>
+			<Target title="rebuild_cache">
+				<Option working_dir="/home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug"/>
+				<Option type="4"/>
+				<MakeCommands>
+					<Build command="/usr/bin/make -j8 -f &quot;/home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug/Makefile&quot;  VERBOSE=1 rebuild_cache"/>
+					<CompileFile command="/usr/bin/make -j8 -f &quot;/home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug/Makefile&quot;  VERBOSE=1 &quot;$file&quot;"/>
+					<Clean command="/usr/bin/make -j8 -f &quot;/home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug/Makefile&quot;  VERBOSE=1 clean"/>
+					<DistClean command="/usr/bin/make -j8 -f &quot;/home/neumalev/Uni/secondsemestr/PA2/examprep/cmake-build-debug/Makefile&quot;  VERBOSE=1 clean"/>
+				</MakeCommands>
+			</Target>
+		</Build>
+		<Unit filename="/home/neumalev/Uni/secondsemestr/PA2/examprep/bfs.cpp">
+			<Option target="bfs"/>
+		</Unit>
+		<Unit filename="/home/neumalev/Uni/secondsemestr/PA2/examprep/bfs_mhd_max_reach.cpp">
+			<Option target="bfs_mhd_max_reach"/>
+		</Unit>
+		<Unit filename="/home/neumalev/Uni/secondsemestr/PA2/examprep/bfs_mhd_transfers.cpp">
+			<Option target="bfs_mhd_transfers"/>
+		</Unit>
+		<Unit filename="/home/neumalev/Uni/secondsemestr/PA2/examprep/hashtable.cpp">
+			<Option target="hashatable"/>
+		</Unit>
+		<Unit filename="/home/neumalev/Uni/secondsemestr/PA2/examprep/main.cpp">
+			<Option target="examprep"/>
+		</Unit>
+		<Unit filename="/home/neumalev/Uni/secondsemestr/PA2/examprep/CMakeLists.txt">
+			<Option virtualFolder="CMake Files\"/>
+		</Unit>
+	</Project>
+</CodeBlocks_project_file>

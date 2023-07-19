@@ -1,0 +1,1 @@
+/usr/bin/c++  -g -pedantic -Wall -Wextra -Wno-long-long  -g CMakeFiles/bfs_mhd_transfers.dir/bfs_mhd_transfers.cpp.o -o bfs_mhd_transfers 
