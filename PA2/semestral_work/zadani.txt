@@ -1,0 +1,71 @@
+#Téma
+=====
+Maticová kalkulačka
+
+#Popis
+======
+Cílem je implementovat jednoduchou maticovou kalkulačku,
+která bude moci provádět základní (definovaná) operace:
+  1) sčítání 
+  2) odečítání 
+  3) násobení 
+  4) transpozice 
+  5) sloučení/oříznutí
+  6) Gaussova eliminační metoda (zkr. GEM)
+  7) určení hodnosti
+  8) určení determinant
+  9) pro čtvercové matice navíc inverzi 
+Zároveň pro efektivní ukládání budeme matice rozlišovat na:
+  1) hustou (2D pole hodnot)
+  2) řídkou (mapa - reprezentace pomocí 2 souřadnic a hodnoty).
+
+Jelikož pracujeme s doubly, tak vznikají velké nepřesnosti při
+výpočtech. Tato situace je častečně řešena pomocí porovnání
+čísla s minimální konstantou, kdy všechna čísla pod hodnotou
+budou považována za nulu viz help.txt.
+
+#Příkazy
+========
+Příkazy budeme zadávat malými písmeny. Pro práci se soubory
+doporučujeme ukončovat soubory příponou .mat, e.g "file.mat".
+Pro základní práci s kalkulačkou budeme používat tyto příkazy:
+   1) LOAD [filename] - načte matici ze souboru filename
+   2) SAVE [X,filename] - uloží matici X do souboru filename
+   3) CREATE [X,r,c,matrix_values] - vytvoří matici X o velikosti r*c
+   4) PRINT [X] - vytiskne matici X na terminal
+   5) DEL [X] - vymaže matici X 
+   6) ADD [X,Y] - sečte stejně velké matice X a Y
+   7) SUB [X,Y] - odečte stejně velké matice X a Y
+   8) MUL [X,Y] - vynásobí matice X a Y, pokud col X = row Y
+   9) TRA [X] - zamění řádky za sloupce
+  10) SPL [X,r,c] - vytvoří oříznutou matici X o velikost r*c
+  11) MER [X,Y] - sloučí matice X a Y mající stejný počet řádků
+  12) GEM [X] - převede matici X na horní trojúhelníkovou formu
+  13) RANK [X] - vypočítá počet nenulových řádků matice X po GEM
+  14) DET [X] - vypočítá determinant matice X, pokud je čtvercová
+  15) INV [X] - vypočítá inevrzi matice X, pokud je regulární
+  16) HELP - zobrazí krátký popis a základní příkazy pro ovládání
+  17) COMMANDS - zobrazí ukázku použití příkazů
+  18) MATRICES - zobrazí názvy všech uložených matic
+  19) QUIT - ukončí program
+
+#Rozhraní tříd
+==============
+Třída CApplication se stará o běh aplikace, načítá uživatelovy
+vstupy. Je ukončována příkazem quit.
+Třída CDatabase ukládá načtené nebo matice, které jsou uchovány
+pomocí pointrů na CMatrix. Pro skladování matic rozlišujeme je
+na CDense (husté matice, velký počet nul) a na CSparse (řídké
+matice, malý počet nul).
+Třída CDatabase ukládá početní operace reprezentované pomocí
+třídy COperation, jejiž potomci reprezentují jednotlivé početní
+operace.
+Třída CCommand bude sloužit ke zpracování příkazů z terminálu od
+uživatele, kterým pak přiřadí jednotlivé operace, či jiné úkony.
+
+#Využití dědění a polymorfismu
+==============================
+Polymorfismus využijeme při práci s třídou CMatrix, která bude
+mít dva potomky, třídu CSparse a třídu CDense pro uchování matic.
+Dále budeme využívat třídu COperation, kde budeme mít pro každou
+operaci vlastní zděděnou třídu operací.

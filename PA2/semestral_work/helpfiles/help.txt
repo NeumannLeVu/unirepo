@@ -1,0 +1,33 @@
+#Matrix Calculator 1.0
+
+Welcome to a simple matrix calculator! 
+My version is currently working with doubles, therefore 
+numerical operations might not be so precise. The results
+of all operations are stored into a new matrix as following:
+matrix_name_operation(_matrix_name). Any number less than 
+2.27374e-13 will be considered as zero!
+
+#Command list
+   * load [file_name]   
+   * save [matrix_name,file_name]
+   * create [matrix_name,rows,columns,matrix_format]
+   * print [matrix_name]
+   * del [matrix_name]   
+   * add [matrix_name_A, matrix_name_B]
+   * sub [matrix_name_A, matrix_name_B]
+   * mul [matrix_name_A, matrix_name_B]
+   * tra [matrix_name]
+   * mer [matrix_name_A,matrix_name_B]
+   * spl [matrix_name,row,size]
+   * gem [matrix_name]
+   * rank [matrix_name]
+   * det [matrix_name]
+   * inv [matrix_name]
+   * help
+   * commands
+   * matrices
+   * quit
+
+To learn how to use the commands, type "commands"!
+
+Let's start:

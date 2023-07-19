@@ -1,0 +1,178 @@
+Please follow the instructions to make it works properly.
+#Command list
+   
+   * load [file_name] - load and store a matrix to the
+   database from a given file.
+   ========================================================
+   (user)| load (press enter)
+   (prog)| enter file name:
+   (user)| file_name (press enter)
+   (prog)| matrix_name was stored as a dense matrix.
+   (prog)|
+   (prog)| matrix_name was successfully loaded from file_name!
+   ========================================================
+   
+   * save [matrix_name,file_name] - save a matrix from the
+   database to a given file.
+   ========================================================
+   (user)| save (press enter)
+   (prog)| enter matrix name and file name:
+   (user)| filename (press enter)
+   (prog)| matrix_name was successfully saved to file_name!
+   ========================================================
+
+   * create [matrix_name,rows,columns,matrix_format] - 
+   create a new matrix with a size of rows * columns.
+   ========================================================
+   (user)| create (press enter)
+   (prog)| enter matrix name and dimensions:
+   (user)| matrix_name 3 3 (press enter)
+   (prog)| enter matrix values:
+   (user)| 1 2 3 4 5 6 7 8 9 (press enter)
+   (prog)| matrix_name was stored as a dense matrix!
+   ========================================================
+
+   * print [matrix_name] - print out a matrix to the
+   terminal.
+   ========================================================
+   (user)| print (press enter)
+   (prog)| enter matrix name:
+   (user)| matrix_name
+   (prog)| {{ 1, 2, 3},
+   (prog)|  { 4, 5, 6},
+   (prog)|  { 7, 8, 9}}
+   ========================================================
+   
+   * del [matrix_name] - remove a matrix from the database.
+   ========================================================
+   (user)| del (press enter)
+   (prog)| enter matrix name:
+   (user)| matrix_name (press enter)
+   (prog)| matrix_name was removed.
+   ========================================================
+   
+   * add [matrix_name_A, matrix_name_B] - adds two matrices,
+   both must have same dimensions, then stores the result.
+   ========================================================
+   (user)| add (press enter)
+   (prog)| enter matrix names:
+   (user)| matrix_name_A matrix_name_B (press enter)
+   (prog)| The operation was executed and stored as matrix_name_A_add_matrix_name_B
+   (prog)| {matrix_name_A_add_matrix_name_B} 
+   ========================================================
+
+   * sub [matrix_name_A, matrix_name_B] - subtracts two
+   matrices, both must have same dimensions, then stores
+   the result.
+   ========================================================
+   (user)| sub (press enter)
+   (prog)| enter matrix names:
+   (user)| matrix_name_A matrix_name_B (press enter)
+   (prog)| The operation was executed and stored as matrix_name_A_sub_matrix_name_B
+   (prog)| {matrix_name_A_sub_matrix_name_B} 
+   ========================================================
+
+   * mul [matrix_name_A, matrix_name_B] - multiplies two
+   matrices, where matrixA column = matrixB rows, then
+   stores the result.
+   ========================================================
+   (user)| mul (press enter)
+   (prog)| enter matrix names:
+   (user)| matrix_name_A matrix_name_B (press enter)
+   (prog)| The operation was executed and stored as matrix_name_A_mul_matrix_name_B
+   (prog)| {matrix_name_A_mul_matrix_name_B} 
+   ========================================================
+
+   * tra [matrix_name] - creates the transpose of the
+   matrix, then stores the result.
+   ========================================================
+   (user)| tra (press enter)
+   (prog)| enter matrix name:
+   (user)| matrix_name (press enter)
+   (prog)| The operation was executed and stored as matrix_name_tra
+   (prog)| {matrix_name_tra} 
+   ========================================================
+
+   * mer [matrix_name_A,matrix_name_B] - merges two
+   matrices, both must have the same size of rows, then
+   stores the result.
+   ========================================================
+   (user)| mer (press enter)
+   (prog)| enter matrix names:
+   (user)| matrix_name_A matrix_name_B (press enter)
+   (prog)| The operation was executed and stored as matrix_name_A_mer_matrix_name_B
+   (prog)| {matrix_name_A_mer_matrix_name_B}
+   ======================================================== 
+
+   * spl [matrix_name,row,size] - cut the matrix by the
+   given dimensions, then store the result.
+   ========================================================
+   (user)| spl (press enter)
+   (prog)| enter matrix name and dimensions:
+   (user)| matrix_name_A 2 2 (press enter)
+   (prog)| The operation was executed and stored as matrix_name_A_spl
+   (prog)| {matrix_name_A_spl}
+   ========================================================
+
+   * gem [matrix_name] - converts the matrix to the upper
+   triangular form using the Gauss Elimination Method, then
+   stores the result.
+   ========================================================
+   (user)| gem (press enter)
+   (prog)| enter matrix names:
+   (user)| matrix_name (press enter)
+   (prog)| The operation was executed and stored as matrix_name_GEM
+   (prog)| {matrix_name_GEM}
+   ========================================================
+
+   * rank [matrix_name] - calculates the rank of the matrix,
+   then stores the result.
+   ========================================================
+   (user)| rank (press enter)
+   (prog)| enter matrix name:
+   (user)| matrix_name (press enter)
+   (prog)| The operation was executed and stored as matrix_name_rank
+   (prog)| {matrix_name_rank}   
+   ========================================================
+   
+   * det [matrix_name] - calculates the determinant of the
+   matrix, then stores the result.
+   ========================================================
+   (user)| det (press enter)
+   (prog)| enter matrix name:
+   (user)| matrix_name (press enter)
+   (prog)| The operation was executed and stored as matrix_name_det
+   (prog)| {matrix_name_det} 
+   ========================================================
+
+   * inv [matrix_name] - creates the inverse of the matrix,
+   must be invertible, then stores the result.
+   ========================================================
+   (user)| inv (press enter)
+   (prog)| enter matrix name:
+   (user)| matrix_name (press enter)
+   (prog)| The operation was executed and stored as matrix_name_inv
+   (prog)| {matrix_name_inv}   
+   ========================================================
+
+   * help - print help.txt
+   ========================================================
+   (user)| help (press enter)
+   ========================================================
+
+   * commands - print commands.txt
+   ========================================================
+   (user)| commands (press enter)
+   ========================================================
+
+   * matrices - print all the matrix names in the database.
+   ========================================================
+   (user)| matrices (press enter)
+   (prog)| Matrix names in the database:
+   (prog)| matrix_name
+   ========================================================
+
+   * quit - end the program
+   ========================================================
+   (user)| quit (press enter)
+   ========================================================
