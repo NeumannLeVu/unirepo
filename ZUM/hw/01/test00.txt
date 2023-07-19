@@ -1,0 +1,14 @@
+XXXXXXXXXXXXXXXX
+X         X    X
+X         X    X
+X         X    X
+X         X    X
+X         X    X
+X         X    X
+X         X    X
+X         X    X
+X              X
+X              X
+XXXXXXXXXXXXXXXX
+start 3, 6
+end 12, 3

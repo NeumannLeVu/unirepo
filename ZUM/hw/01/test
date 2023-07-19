@@ -1,0 +1,25 @@
+dataset/114.txt
+a*
+
+# choose dataset
+dataset/0.txt
+dataset/4.txt
+dataset/6.txt
+dataset/26.txt
+dataset/36.txt
+dataset/42.txt
+dataset/72.txt
+dataset/84.txt
+dataset/114.txt
+dataset/220.txt
+dataset/332.txt
+02_71_51_1552235384.txt
+01_71_51_156.txt
+00_11_11_1550177690.txt
+
+# choose algorithm
+bfs
+dfs
+rands
+greedy
+a*
