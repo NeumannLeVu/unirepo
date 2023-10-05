@@ -11,7 +11,7 @@ class LocalSearch:
     """
     Class for implementing local search with first-improving strategy on BINARY chromosomes.
     """
-    def __init__(self, init, fit, per_prob, term_cond):
+    def __init__(self, init, fit, per_prob, term_cond, offset=None):
         """
         Class constructor.
         Params:
@@ -27,6 +27,7 @@ class LocalSearch:
         self.fit = getattr(self, fit)
         self.per_prob = per_prob
         self.term_cond = term_cond
+        self.offset = offset
 
     def solve(self):
         """
@@ -40,20 +41,26 @@ class LocalSearch:
                 self.sol = self.sol_per
         return self.sol
 
-    def one_max(self):
+    def one_max(self, sol):
         """
-        todo
+        Sum of all bits in the binary chromosome.
+        Params:
+            sol (np.array): binary chromosome
         """
+        return np.sum(sol)
 
     def labs(self):
         """
         todo
         """
 
-    def sphere(self):
+    def sphere(self, sol):
         """
-        todo
+        Sum of squares of difference between each element of chromosome and offset.
+        Params:
+            sol (np.array): chromosome of real numbers
         """
+        return np.sum([np.square(s-o) for s, o in zip(sol, self.offset)])
 
     def rosenbrock(self):
         """
@@ -76,4 +83,3 @@ class LocalSearch:
         """
         todo
         """
-
