@@ -7,79 +7,116 @@ link: https://cw.fel.cvut.cz/wiki/courses/a0m33eoa/start
 import random
 import numpy as np
 
-class LocalSearch:
+# fitness function for binary chromosome
+def one_max(bits: np.ndarray) -> np.float64:
     """
-    Class for implementing local search with first-improving strategy on BINARY chromosomes.
+    Sum of all bits in the binary chromosome.
     """
-    def __init__(self, init, fit, per_prob, term_cond, offset=None):
-        """
-        Class constructor.
-        Params:
-            init (np.array): binary vector
-            fit (str): name of a fitness function
-            per_prob (float): perturbation probability on each digit in the bin vector
-            term_cond (function): terminating condition
-        """
-        self.sol = init
-        self.sol_per = init
-        # calling the class method by a string param
-        # https://www.adamsmith.haus/python/answers/how-to-call-a-function-by-its-name-as-a-string-in-python
-        self.fit = getattr(self, fit)
-        self.per_prob = per_prob
-        self.term_cond = term_cond
-        self.offset = offset
+    return np.sum(bits)
 
-    def solve(self):
-        """
-        Implement local search algorithm.
-        Return:
-            Solution given by the terminating condition.
-        """
-        while not self.term_cond(self.sol):
-            self.sol_per = self.perturbation()
-            if self.fit(self.sol) < self.fit(self.sol_per):
-                self.sol = self.sol_per
-        return self.sol
+def labs():
+    """
+    todo
+    """
 
-    def one_max(self, sol):
-        """
-        Sum of all bits in the binary chromosome.
-        Params:
-            sol (np.array): binary chromosome
-        """
-        return np.sum(sol)
+# fitness function for vector of real values
+def sphere(bits: np.ndarray, offset: np.ndarray) -> np.float64:
+    """
+    Sum of squares of chromosome and offset.
+    """
+    return float(np.sum([np.square(s-o) for s, o in zip(bits, offset)]))
 
-    def labs(self):
-        """
-        todo
-        """
+def rosenbrock():
+    """
+    todo
+    """
 
-    def sphere(self, sol):
-        """
-        Sum of squares of difference between each element of chromosome and offset.
-        Params:
-            sol (np.array): chromosome of real numbers
-        """
-        return np.sum([np.square(s-o) for s, o in zip(sol, self.offset)])
+# perturbation - generating random chromosomes
+def perturbation_bin(bits: np.ndarray, per_prob: float) -> np.ndarray:
+    """
+    Flip each bit in the chromosome with a given probability.
+    Inspired by https://codereview.stackexchange.com/questions/252099/random-changes-in-a-list-of-binary-numbers.
+    
+    @Return:
+        perturbated binary chromosome (np.ndarray)
+    """
+    if per_prob == 0:
+        return bits
+    if not 0 < per_prob <= 1:
+        raise ValueError("Probability not in range of [0;1]")
+    return np.array([1 - i if random.random() < per_prob else i for i in bits])
 
-    def rosenbrock(self):
-        """
-        todo
-        """
+# helper functions
+def str_to_array(str_bit: str) -> np.ndarray:
+    """
+    Convert a bit string or a string of real numbers to np.ndarray
+    """
+    arr = [float(i) for i in str_bit.split(" ")]
+    return np.array(arr)
 
-    def perturbation(self): # hopefully correct
-        """
-        Flip each bit in the chromosome with a given probability.
-        Inspired by https://codereview.stackexchange.com/questions/252099/random-changes-in-a-list-of-binary-numbers.
-        """
-        if self.per_prob == 0:
-            return self.sol
+def array_to_str(arr: np.ndarray) -> str:
+    """
+    Convert an array of bits or real numbers to a string
+    """
+    string = ""
+    for i in arr:
+        string += str(i) + " "
+    return string[:-1]
 
-        if not 0 < self.per_prob <= 1:
-            raise ValueError("Probability not in range of [0;1]")
-        return np.array([1 - i if random.random() < self.per_prob else i for i in self.sol])
+def bin_to_dec(bits: np.ndarray) -> int:
+    """
+    Convert a binary to a decimal number
+    """
+    power = len(bits) - 1
+    dec = 0
+    for i in bits:
+        dec += int(i) * 2**power
+        power -= 1
+    return dec
 
-    def bin_to_real_mapping(self):
-        """
-        todo
-        """
+def bin_to_real_mapping(bits: np.ndarray, intervals: list) -> list:
+    """
+    Map a binary number to a real vector space bounded by given intervals
+
+    @Params:
+        bits (str): binary chromosome
+        intervals (list): list of axes ranges (tuple)
+
+    @Return:
+        list of mapping
+    """
+    axes = len(intervals)
+    ax_from = 0
+    ax_interval = len(bits)/axes
+    out = []
+    
+    if not ax_interval.is_integer():
+        raise ValueError("The binary vector length is not divisible by the dimensionality of the target vector space.")
+    ax_interval = int(ax_interval)
+
+    for i in range(axes):
+        axis = intervals[i]
+        ax_to = ax_from + ax_interval
+        out.append(axis[0] + (axis[1]-axis[0]) * (bin_to_dec(bits[ax_from:ax_to])/(2**ax_interval-1)))
+        ax_from = ax_to
+    return out
+
+# evolutional algorithms
+def LocalSearch(bits, fit):
+    """
+    Implement local search algorithm.
+    
+    @Params:
+        bits (str): binary chromosome
+        fit (func): fitness function
+
+    @Return:
+        solution given by the terminating condition.
+    """
+    it = 0
+    while not (it < 1000000 and fit(bits) > 0.5):
+        bits_per = perturbation_bin(bits, 0.1)
+        if fit(bits) > fit(bits_per):
+            bits = bits_per
+        it += 1
+    return bits
