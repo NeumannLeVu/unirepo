@@ -97,12 +97,12 @@ def main(args: argparse.Namespace) -> Optional[npt.ArrayLike]:
 
         # one-hot encoding on chosen features
         prep1 = ColumnTransformer(
-            transformers = [("one_hot_encoding", OneHotEncoder(sparse=False, handle_unknown="ignore"), one_hot_col)],
+            transformers = [("one_hot_encoding", OneHotEncoder(sparse_output = False, handle_unknown="ignore"), one_hot_col)],
             remainder = "passthrough"
         )
 
         prep2 = ColumnTransformer(
-            transformers = [("one_hot_encoding", OneHotEncoder(sparse=False, handle_unknown="ignore"), one_hot_col),
+            transformers = [("one_hot_encoding", OneHotEncoder(sparse_output = False, handle_unknown="ignore"), one_hot_col),
                             ("standard", StandardScaler(), linear_col)],
             remainder = "passthrough"
         )
@@ -121,18 +121,9 @@ def main(args: argparse.Namespace) -> Optional[npt.ArrayLike]:
             ("model", Ridge())
         ])
 
-        pipe3 = Pipeline([
-            ("preprocessing", "passthrough"),
-            ("polynomial feats", poly),
-            ("model", Lasso())
-        ])
-
         pipe1_grid = [{"preprocessing" : ["passthrough", prep1, prep2],}]
 
         pipe2_grid = [{"preprocessing" : ["passthrough", prep1, prep2],
-                       "model__alpha": [.001, .01, .1, 1, 10]}]
-        
-        pipe3_grid = [{"preprocessing" : ["passthrough", prep1, prep2],
                        "model__alpha": [.001, .01, .1, 1, 10]}]
 
         pipe = []
@@ -140,8 +131,6 @@ def main(args: argparse.Namespace) -> Optional[npt.ArrayLike]:
         pipe.append(GridSearchCV(pipe1, pipe1_grid, verbose = 1,n_jobs=-1))
 
         pipe.append(GridSearchCV(pipe2, pipe2_grid, verbose = 1,n_jobs=-1))
-
-        pipe.append(GridSearchCV(pipe3, pipe3_grid, verbose = 1,n_jobs=-1))
 
         for p in pipe:
             p.fit(Xtrain, ytrain)
