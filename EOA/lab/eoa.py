@@ -14,10 +14,12 @@ def one_max(bits: np.ndarray) -> np.float64:
     """
     return np.sum(bits)
 
-def labs():
+def labs(bits: np.ndarray) -> np.float64:
     """
     todo
     """
+    bits = convert_0_to_negative_one(bits)
+    return np.sum([np.square(autocorr(bits, k)) for k in range(1, bits.shape[0])])
 
 # fitness function for vector of real values
 def sphere(bits: np.ndarray, offset: np.ndarray) -> np.float64:
@@ -26,10 +28,11 @@ def sphere(bits: np.ndarray, offset: np.ndarray) -> np.float64:
     """
     return float(np.sum([np.square(s-o) for s, o in zip(bits, offset)]))
 
-def rosenbrock():
+def rosenbrock(bits: np.ndarray) -> np.float64:
     """
-    todo
+    Rosenbrock's function
     """
+    return np.sum([100*np.square(bits[i+1] - np.square(bits[i])) + np.square(1 - bits[i]) for i in range(bits.shape[0]-1)])
 
 # perturbation - generating random chromosomes
 def perturbation_bin(bits: np.ndarray, per_prob: float) -> np.ndarray:
@@ -62,6 +65,18 @@ def array_to_str(arr: np.ndarray) -> str:
     for i in arr:
         string += str(i) + " "
     return string[:-1]
+
+def convert_0_to_negative_one(bits: np.ndarray) -> np.ndarray:
+    """
+    Convert 0 to -1 in array
+    """
+    return np.array([-1 if i == 0 else 1 for i in bits])
+
+def autocorr(bits: np.ndarray, k: int) -> np.float64:
+    """
+    Autocorrelations of bit sequence
+    """
+    return np.sum([bits[i]*bits[i+k] for i in range(bits.shape[0]-k)])
 
 def bin_to_dec(bits: np.ndarray) -> int:
     """
@@ -99,10 +114,10 @@ def bin_to_real_mapping(bits: np.ndarray, intervals: list) -> list:
         ax_to = ax_from + ax_interval
         out.append(axis[0] + (axis[1]-axis[0]) * (bin_to_dec(bits[ax_from:ax_to])/(2**ax_interval-1)))
         ax_from = ax_to
-    return out
+    return np.array(out)
 
 # evolutional algorithms
-def LocalSearch(bits, fit):
+def local_search(bits, fit):
     """
     Implement local search algorithm.
     
@@ -120,3 +135,5 @@ def LocalSearch(bits, fit):
             bits = bits_per
         it += 1
     return bits
+
+print(rosenbrock(np.array([-.1, -.2])))
