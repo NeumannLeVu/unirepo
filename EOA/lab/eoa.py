@@ -7,133 +7,194 @@ link: https://cw.fel.cvut.cz/wiki/courses/a0m33eoa/start
 import random
 import numpy as np
 
-# fitness function for binary chromosome
-def one_max(bits: np.ndarray) -> np.float64:
-    """
-    Sum of all bits in the binary chromosome.
-    """
-    return np.sum(bits)
 
-def labs(bits: np.ndarray) -> np.float64:
+# fitness function for a binary chromosome
+# ====================================================================
+def one_max(chromosome: np.ndarray) -> np.float64:
     """
-    todo
+    Sum of all gens in a binary chromosome.
     """
-    bits = convert_0_to_negative_one(bits)
-    return np.sum([np.square(autocorr(bits, k)) for k in range(1, bits.shape[0])])
+    return np.sum(chromosome)
 
-# fitness function for vector of real values
-def sphere(bits: np.ndarray, offset: np.ndarray) -> np.float64:
+def labs(chromosome: np.ndarray) -> np.float64:
     """
-    Sum of squares of chromosome and offset.
+    Sum of squares of autocorrelations of sequence of 1 and -1.
     """
-    return float(np.sum([np.square(s-o) for s, o in zip(bits, offset)]))
+    seq = chromosome_to_sequence(chromosome)
+    return np.sum([np.square(autocorrelation(seq, k)) for k in range(1, seq.shape[0])])
 
-def rosenbrock(bits: np.ndarray) -> np.float64:
-    """
-    Rosenbrock's function
-    """
-    return np.sum([100*np.square(bits[i+1] - np.square(bits[i])) + np.square(1 - bits[i]) for i in range(bits.shape[0]-1)])
 
-# perturbation - generating random chromosomes
-def perturbation_bin(bits: np.ndarray, per_prob: float) -> np.ndarray:
+# fitness function for a real value chromosome
+# ====================================================================
+def sphere(chromosome: np.ndarray, offset: np.ndarray) -> np.float64:
     """
-    Flip each bit in the chromosome with a given probability.
-    Inspired by https://codereview.stackexchange.com/questions/252099/random-changes-in-a-list-of-binary-numbers.
-    
-    @Return:
-        perturbated binary chromosome (np.ndarray)
+    Sum of squares of diffenrences between genes and offset.
     """
-    if per_prob == 0:
-        return bits
-    if not 0 < per_prob <= 1:
+    return float(np.sum([np.square(s-o) for s, o in zip(chromosome, offset)]))
+
+def rosenbrock(chromosome: np.ndarray, a=1, b=100) -> np.float64:
+    """
+    Rosenbrock's function: f(x,y)=(a−x)^2+b(y−x^2)^2.
+    """
+    return np.sum([b*np.square(chromosome[i+1] - np.square(chromosome[i])) + np.square(a - chromosome[i]) for i in range(chromosome.shape[0]-1)])
+
+def linear(chromosome: np.ndarray, coefs: np.ndarray, bias=0.0) -> np.float64:
+    """
+    Sum of product of the chromosome and coefficients.
+    """
+    return bias + coefs @ chromosome.T
+
+def step(chromosome: np.ndarray, coefs: np.ndarray, bias=0) -> np.float64:
+    """
+    Sum of product of the lower bound of chromosome and coefficients.
+    Step function is similar to linear function, but it has a step-wise character.
+    """
+    return bias + np.sum(np.array([np.floor(x * a) for x, a in zip(chromosome, coefs)]))
+
+# slightly different from test for:
+# -0.1 -0.2 : 8.869660112501052
+# -0.1 -1.2 -2.3 -3.4 -4.5 -5.6 -6.7 -7.8 -8.9 -9.1 : 439.5698300562505
+def rastrigin(chromosome: np.ndarray, coef=10) -> np.float64:
+    """
+    Sum of coef * chromosome length gene^2 - coef * cos(2*pi*gene).
+    Rastrigin's function is separable and multimodal (has many local optima). It looks like a bended eggholder.
+    """
+    return coef * chromosome.shape[0] + np.sum(np.array([np.square(x) - coef * np.cos(2*np.pi*x) for x in chromosome]))
+
+# slightly different from test for:
+# 0.5 : 0.12247993810962732
+# all other floats
+def griewank(chromosome: np.ndarray, bias=1, coef=1/4000) -> np.float64:
+    """
+    Sum of bias and sum of squares of genes and product of cosine of genes / sqrt(i).
+    Griewank's function is multimodal too (similarl to Rastrigin), but it has more local optima and is not separable. 
+    """
+    return bias + coef * np.sum(np.array([np.square(x) for x in chromosome])) - np.prod(np.array([np.cos(y/np.sqrt(j+1)) for j, y in enumerate(chromosome)]))
+
+def schwefel(chromosome: np.ndarray) -> np.float64:
+    """
+    Sum of genes * sin(sqrt(abs(genes))).
+    Schwefel's is multimodal too, but its local optima are the closer to each other, the further you are from global optimum.
+    Thus, it has some deceptive features. 
+    """
+    return - np.sum(np.array([x * np.sin(np.sqrt(np.abs(x))) for x in chromosome]))
+
+
+# perturbation - generate random chromosome
+# ====================================================================
+def perturbation_bin(chromosome: np.ndarray, per_prob: float) -> np.ndarray:
+    """
+    The operator should flip each bit in the chromosome with a given probability.
+    Inspired by https://codereview.stackexchange.com/questions/252099/random-changes-in-a-list-of-binary-numbers..
+    """
+    if not (0 <= per_prob <= 1):
         raise ValueError("Probability not in range of [0;1]")
-    return np.array([1 - i if random.random() < per_prob else i for i in bits])
+    return np.array([1 - i if random.random() < per_prob else i for i in chromosome])
+
+def perturbation_gauss(chromosome: np.ndarray, mean=0, std=1) -> np.ndarray:
+    """
+    The operator should create the perturbed vector by adding a vector of real numbers, 
+    each sampled from a normal distribution N(0,sigma^2).
+    """
+    return chromosome + np.array(np.random.normal(loc=mean, scale=std, size=chromosome.shape[0]))
+
+# todo
+def perturbation_cauchy():
+    pass
+
+def point_neighbourhood():
+    pass
+
 
 # helper functions
-def str_to_array(str_bit: str) -> np.ndarray:
+# ====================================================================
+def str_to_arr(str_bit: str) -> np.ndarray:
     """
-    Convert a bit string or a string of real numbers to np.ndarray
+    Convert a string of bits or real numbers to a chromosome.
     """
     arr = [float(i) for i in str_bit.split(" ")]
     return np.array(arr)
 
-def array_to_str(arr: np.ndarray) -> str:
+def arr_to_str(arr: np.ndarray) -> str:
     """
-    Convert an array of bits or real numbers to a string
+    Convert a chromosome to a string of bits or real numbers.
     """
     string = ""
     for i in arr:
         string += str(i) + " "
     return string[:-1]
 
-def convert_0_to_negative_one(bits: np.ndarray) -> np.ndarray:
+def chromosome_to_sequence(chromosome: np.ndarray) -> np.ndarray:
     """
-    Convert 0 to -1 in array
+    Create a sequence, where 0s are converted to -1s in the chromosome.
     """
-    return np.array([-1 if i == 0 else 1 for i in bits])
+    return np.array([-1 if i == 0 else 1 for i in chromosome])
 
-def autocorr(bits: np.ndarray, k: int) -> np.float64:
+def autocorrelation(chromosome: np.ndarray, k: int) -> np.float64:
     """
-    Autocorrelations of bit sequence
+    Sum of products of gen[i] * gen[i+k].
     """
-    return np.sum([bits[i]*bits[i+k] for i in range(bits.shape[0]-k)])
+    return np.sum([chromosome[i] * chromosome[i+k] for i in range(chromosome.shape[0]-k)])
 
-def bin_to_dec(bits: np.ndarray) -> int:
+def bin_chromosome_to_dec(chromosome: np.ndarray) -> int:
     """
-    Convert a binary to a decimal number
+    Convert a binary chromosome to a decimal number.
     """
-    power = len(bits) - 1
+    power = len(chromosome) - 1
     dec = 0
-    for i in bits:
+    for i in chromosome:
         dec += int(i) * 2**power
         power -= 1
     return dec
 
-def bin_to_real_mapping(bits: np.ndarray, intervals: list) -> list:
+def bin_to_real_mapping(chromosome: np.ndarray, intervals: list) -> np.ndarray:
     """
-    Map a binary number to a real vector space bounded by given intervals
+    Map a binary chromosome to a real vector space bounded by given intervals.
 
     @Params:
-        bits (str): binary chromosome
-        intervals (list): list of axes ranges (tuple)
+        chromosome (np.ndarray): binary chromosome
+        intervals (list): list of ranges for axes (tuple)
 
     @Return:
-        list of mapping
+        array of mapping
     """
-    axes = len(intervals)
-    ax_from = 0
-    ax_interval = len(bits)/axes
-    out = []
-    
-    if not ax_interval.is_integer():
+    number_of_axes = len(intervals)
+    ax_range = len(chromosome)/number_of_axes
+    if not ax_range.is_integer():
         raise ValueError("The binary vector length is not divisible by the dimensionality of the target vector space.")
-    ax_interval = int(ax_interval)
+    ax_range = int(ax_range)
+    ax_from = 0
+    out = []
 
-    for i in range(axes):
-        axis = intervals[i]
-        ax_to = ax_from + ax_interval
-        out.append(axis[0] + (axis[1]-axis[0]) * (bin_to_dec(bits[ax_from:ax_to])/(2**ax_interval-1)))
+    for i in range(number_of_axes):
+        ax = intervals[i]
+        ax_to = ax_from + ax_range
+        out.append(ax[0] + (ax[1]-ax[0]) * (bin_chromosome_to_dec(chromosome[ax_from:ax_to])/(2**ax_range-1)))
         ax_from = ax_to
     return np.array(out)
 
+
 # evolutional algorithms
-def local_search(bits, fit):
+# ====================================================================
+def local_search(chromosome, fit, termination = .5, max_it = 1000000):
     """
-    Implement local search algorithm.
+    Implement the local search algorithm.
     
     @Params:
-        bits (str): binary chromosome
+        chromosome (str): binary chromosome
         fit (func): fitness function
 
     @Return:
         solution given by the terminating condition.
     """
     it = 0
-    while not (it < 1000000 and fit(bits) > 0.5):
-        bits_per = perturbation_bin(bits, 0.1)
-        if fit(bits) > fit(bits_per):
-            bits = bits_per
+    while not (it < max_it and fit(chromosome) > termination):
+        chromosome_per = perturbation_bin(chromosome, 0.1)
+        if fit(chromosome) > fit(chromosome_per):
+            chromosome = chromosome_per
         it += 1
-    return bits
+    return chromosome
 
-print(rosenbrock(np.array([-.1, -.2])))
+#todo
+def local_search_with_one_fifths_rule():
+    pass
