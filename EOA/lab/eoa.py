@@ -7,6 +7,7 @@ link: https://cw.fel.cvut.cz/wiki/courses/a0m33eoa/start
 import random
 import numpy as np
 
+#todo - rm decorators for vectorize operations!
 
 # fitness function for a binary chromosome
 # ====================================================================
@@ -49,7 +50,8 @@ def step(chromosome: np.ndarray, coefs: np.ndarray, bias=0) -> np.float64:
     Sum of product of the lower bound of chromosome and coefficients.
     Step function is similar to linear function, but it has a step-wise character.
     """
-    return bias + np.sum(np.array([np.floor(x * a) for x, a in zip(chromosome, coefs)]))
+    # return bias + np.sum(np.array([np.floor(x * a) for x, a in zip(chromosome, coefs)])) # original
+    return bias + np.sum(np.array(np.floor(chromosome * coefs))) # chat gpt suggestion
 
 # slightly different from test for:
 # -0.1 -0.2 : 8.869660112501052
@@ -59,7 +61,8 @@ def rastrigin(chromosome: np.ndarray, coef=10) -> np.float64:
     Sum of coef * chromosome length gene^2 - coef * cos(2*pi*gene).
     Rastrigin's function is separable and multimodal (has many local optima). It looks like a bended eggholder.
     """
-    return coef * chromosome.shape[0] + np.sum(np.array([np.square(x) - coef * np.cos(2*np.pi*x) for x in chromosome]))
+    # return coef * chromosome.shape[0] + np.sum(np.array([np.square(x) - coef * np.cos(2*np.pi*x) for x in chromosome])) # original
+    return coef * chromosome.shape[0] + np.sum(np.square(chromosome) - coef * np.cos(2*np.pi*chromosome))
 
 # slightly different from test for:
 # 0.5 : 0.12247993810962732
@@ -198,3 +201,5 @@ def local_search(chromosome, fit, termination = .5, max_it = 1000000):
 #todo
 def local_search_with_one_fifths_rule():
     pass
+
+print(rastrigin(np.array([-.1, -.2])))
