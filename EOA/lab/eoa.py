@@ -6,6 +6,8 @@ link: https://cw.fel.cvut.cz/wiki/courses/a0m33eoa/start
 
 import random
 import numpy as np
+import matplotlib as plt
+#from lab1.py import *
 
 #todo - rm decorators for vectorize operations!
 
@@ -31,7 +33,7 @@ def sphere(chromosome: np.ndarray, offset: np.ndarray) -> np.float64:
     """
     Sum of squares of diffenrences between genes and offset.
     """
-    return float(np.sum([np.square(s-o) for s, o in zip(chromosome, offset)]))
+    return np.sum([np.square(s-o) for s, o in zip(chromosome, offset)])
 
 def rosenbrock(chromosome: np.ndarray, a=1, b=100) -> np.float64:
     """
@@ -177,29 +179,55 @@ def bin_to_real_mapping(chromosome: np.ndarray, intervals: list) -> np.ndarray:
     return np.array(out)
 
 
-# evolutional algorithms
+# visualization
 # ====================================================================
-def local_search(chromosome, fit, termination = .5, max_it = 1000000):
+def visualization():
+    pass
+
+# algorithms
+# ====================================================================
+def local_search(fit, fit_args, per, per_args, termination, max_it = 1000000):
     """
     Implement the local search algorithm.
     
     @Params:
-        chromosome (str): binary chromosome
         fit (func): fitness function
+        fit_args (list): list of fitness function arguments
+        per (func): perturbation function
+        per_args (list): list of perturbation arguments
+        termination (func): termination function
+        max_it (int): iteration limit 
 
     @Return:
         solution given by the terminating condition.
     """
     it = 0
-    while not (it < max_it and fit(chromosome) > termination):
-        chromosome_per = perturbation_bin(chromosome, 0.1)
-        if fit(chromosome) > fit(chromosome_per):
-            chromosome = chromosome_per
+    chromosome_history = []
+    fit_perturbated_args = fit_args.copy()
+    fit_score = fit(*fit_args)
+    while it < max_it and not termination(fit, fit_args): # and fit(chromosome) > termination):
+        per_args[0] = fit_args[0]
+        fit_perturbated_args[0] = per(*per_args)
+        if fit(*fit_args) > fit(*fit_perturbated_args):
+            fit_args[0] = fit_perturbated_args[0]
+            fit_score = fit(*fit_args)
+        chromosome_history.append(fit_score)
         it += 1
-    return chromosome
+    return fit_args[0], chromosome_history
 
 #todo
 def local_search_with_one_fifths_rule():
     pass
 
-print(rastrigin(np.array([-.1, -.2])))
+
+def termination_cond(fit, fit_args):
+    return fit(*fit_args) == 0
+
+
+init_chromosome = np.array([-5,-5])
+init_offset = np.array([1,1])
+
+solution, history = local_search(sphere, [init_chromosome, init_offset],per=perturbation_gauss, per_args=[init_chromosome], termination=termination_cond, max_it=1000)
+print(f"\nInit chromosome: {init_chromosome}")
+print(f"Solution: {solution}")
+# print(f"Historical solutions: {history}")
