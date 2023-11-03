@@ -184,27 +184,35 @@ def memetic(init_xs, fit, breed, replace, fargs=None, bargs=None, rargs=None, te
         if term is not None:
             terminate = term(bsf_score, *targs)
         xs_n = breed(xs, *bargs)
-        if on_turn < ls_turns and it % turn_it == 0:
-            on_turn += 1
-            ls_best_score = [bsf_score]
-            for i in range(xs_n.shape[0]):
-                sol, results = local_search(xs_n[i], fit, bargs[2], fargs, pargs, term, targs, ls_it)
-                xs_n[i] = sol[-1]
-                if results[-1] < ls_best_score[-1]:
-                    ls_best_score = results[1:]
-            if ls_best_score[-1] >= bsf_score: # no improvement from LS, keep the same score
-                fit_scores.extend([bsf_score for _ in range(ls_it)])
-            else:
-                fit_scores.extend(ls_best_score)
         xs_n = {k: v for v, k in zip(xs_n, fit(xs_n, *fargs))}
         xs_n_score = min(xs_n)
         if xs_n_score < bsf_score:
             bsf_x, bsf_score = xs_n[xs_n_score], xs_n_score
         replace(xs, xs_n, *rargs)
+        if (on_turn < ls_turns) and (it % turn_it == 0):
+            on_turn += 1
+            xs_ls = np.array([x for x in xs.values()])
+            xs = {}
+            ls_bsf_score = [bsf_score]
+            for i in range(xs_ls.shape[0]):
+                sol, results = local_search(xs_ls[i], fit, bargs[2], fargs, pargs, term, targs, ls_it)
+                xs_ls[i] = sol[-1]
+                if results[-1] < ls_bsf_score[-1]:
+                    ls_bsf_score = results[1:]
+                while results[-1] in xs.keys():
+                    results[-1] += 1
+                xs[results[-1]] = sol[-1]
+            if ls_bsf_score[-1] >= bsf_score: # no improvement from LS, keep the same score
+                fit_scores.extend([bsf_score for _ in range(ls_it)])
+            else:
+                fit_scores.extend(ls_bsf_score)
+            if ls_bsf_score[-1] < bsf_score:
+                bsf_x, bsf_score = xs[ls_bsf_score[-1]], ls_bsf_score[-1]
         fit_scores.append(bsf_score)
         fit_x.append(bsf_x)
         it += 1
     return np.array(fit_x), fit_scores
+
 
 # ================================================================================= #
 # perturbator operators
@@ -254,7 +262,8 @@ def rank_selection(xs: list, n_fit=2):
 # ================================================================================= #
 # crossover strategies
 # ================================================================================= #
-def cycle_crossover(xps, n_offs=2):
+def cycle_crossover(xps, n_offs=0):
+    n_offs = xps.shape[0] if n_offs <= 0 else n_offs
     xoffs = []
     for _ in range(n_offs):
         idx = np.random.choice(xps.shape[0], size=2, replace=False)
