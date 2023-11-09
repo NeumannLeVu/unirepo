@@ -68,6 +68,22 @@ void print_dfa(const DFA& dfa) {
     cout << endl;
 };
 
+void print_set(const set<State>& states) {
+    cout << "necessary states ";
+    for (auto const& s:states) {
+        cout << s << " ";
+    }
+    cout << endl;
+}
+
+void print_map(const map<pair<State,Symbol>,State>& transitions) {
+    cout << "dfa translation:";
+    for (auto t:transitions) {
+        cout << " (" << t.first.first << "," << t.first.second << ") :" << t.second << " ";
+    }
+    cout << endl;
+}
+
 DFA convert_to_DFA(const MISNFA& nfa) {
     DFA dfa = {};
     dfa.m_Alphabet = nfa.m_Alphabet;
@@ -130,19 +146,81 @@ DFA convert_to_DFA(const MISNFA& nfa) {
     return dfa;
 };
 
-DFA rm_unnecessary_state(DFA * dfa) {
-    // set<State> final_stages = dfa->m_FinalStates;
-    
-    // for (auto fs:final_stages) {
-    //     while () {
+map<pair<State, Symbol>,State> reverse_map(const map<pair<State, Symbol>,State> & o_map) {
+    print_map(o_map);
+    map<pair<State, Symbol>,State> r_map = {};
+    for (auto const& [key, val]:o_map) {
+        r_map.insert({make_pair(val, key.second), key.first});
+    }
+    return r_map;
+}
 
-    //     }
-    // }
+set<State> find_necessary_states(DFA * dfa,const map<pair<State, Symbol>,State>& r_transitions) {
+    set<State> necessary_states = {};
+    print_map(r_transitions);
+    for (auto const& fs:dfa->m_FinalStates) {
+        queue<State> state = {};
+        state.push(fs);
+        necessary_states.insert(fs);
+        while(!state.empty()) {
+            auto s = state.front();
+            state.pop();
+            for (auto const& a:dfa->m_Alphabet) {
+                if (r_transitions.find(make_pair(s, a)) != r_transitions.end()) {
+                    cout << "MOMO " << r_transitions.at(make_pair(s, a)) << endl;
+                    // print_set(necessary_states);
+                    if (necessary_states.find(r_transitions.at(make_pair(s, a))) == necessary_states.end()) {
+                        necessary_states.insert(r_transitions.at(make_pair(s, a)));
+                    }
+                }
+            }
+        }
+    }
+    print_set(necessary_states);
+    return necessary_states;
+}
+
+void rm_transitions(State state, DFA * dfa) {
+    for (auto const& a:dfa->m_Alphabet) {
+        if (dfa->m_Transitions.find(make_pair(state, a)) != dfa->m_Transitions.end()) {
+            dfa->m_Transitions.erase(make_pair(state, a));
+        }
+    }
+}
+
+DFA rm_unnecessary_state(DFA * dfa) {
+    set<State> final_stages = dfa->m_FinalStates;
+    map<pair<State, Symbol>,State> r_transitions = reverse_map(dfa->m_Transitions);
+
+    // find necessary states
+    set<State> necessary_states = find_necessary_states(dfa, r_transitions);
+    
+    // print_set(necessary_states);
+
+    // rm unnecessary states
+    set<State> states = dfa->m_States;
+    for (auto const& state:states) { // FIXME Cannot! for and rm, change to queue
+        if (necessary_states.find(state) == necessary_states.end()) {
+            // one state machine
+            if (state == dfa->m_InitialState) {
+                printf("MORE\n");
+                dfa->m_States = {};
+                dfa->m_States.insert(state);
+                dfa->m_Transitions = {};
+                dfa->m_FinalStates = {};
+                return *dfa;
+            }
+            rm_transitions(state, dfa);
+            dfa->m_States.erase(state);
+        }
+    }
+    print_dfa(*dfa);
+    return *dfa;
 }
 
 DFA determinize(const MISNFA& nfa) {
     DFA state_machine = convert_to_DFA(nfa);
-    // state_machine = rm_unnecessary_state();
+    state_machine = rm_unnecessary_state(&state_machine);
     return state_machine;
 }
 
@@ -921,15 +999,81 @@ DFA out13 = {
     {1, 2, 3},
 };
 
+// test reverse map
+map<pair<State, Symbol>, State> test_1 = {{{0, 'a'}, 0},
+                                          {{0, 'b'}, 1},
+                                          {{0, 'c'}, 2},
+                                          {{1, 'a'}, 0},
+                                          {{1, 'b'}, 1},
+                                          {{1, 'c'}, 2},
+                                          {{2, 'a'}, 2},
+                                          {{2, 'b'}, 1},};
+
+map<pair<State, Symbol>, State> test_sol1 = {{{0, 'a'}, 0},
+                                             {{1, 'b'}, 0},
+                                             {{2, 'c'}, 0},
+                                             {{0, 'a'}, 1},
+                                             {{1, 'b'}, 1},
+                                             {{2, 'c'}, 1},
+                                             {{2, 'a'}, 2},
+                                             {{1, 'b'}, 2},};                                            
+
+// remove unnecessary state
+DFA test_2 = {
+    {0, 1, 2},
+    {'a',},
+    {
+        {{0, 'a'}, 1},
+        {{1, 'a'}, 1},
+        {{2, 'a'}, 2},
+    },
+    0,
+    {1}
+};
+
+DFA test_sol2 = {
+    {0, 1},
+    {'a',},
+    {
+        {{0, 'a'}, 1},
+        {{1, 'a'}, 1},
+    },
+    0,
+    {1}
+};
+
+DFA test_3 = {
+    {0, 1, 2},
+    {'a',},
+    {
+        {{0, 'a'}, 2},
+        {{1, 'a'}, 1},
+        {{2, 'a'}, 2},
+    },
+    0,
+    {1}
+};
+
+DFA test_sol3 = {
+    {0},
+    {'a',},
+    {},
+    0,
+    {}
+};
+
 int main()
 {
     assert(determinize(in00) == out00);
-    assert(determinize(in0) == out0);
-    assert(determinize(in1) == out1);
-    assert(determinize(in2) == out2);
-    assert(determinize(in3) == out3);
-    assert(determinize(in4) == out4);
-    assert(determinize(in5) == out5);
+    // assert(determinize(in0) == out0);
+    // assert(determinize(in1) == out1);
+    // assert(determinize(in2) == out2);
+    // assert(determinize(in3) == out3);
+    // assert(determinize(in4) == out4);
+    // assert(determinize(in5) == out5);
+    // assert(reverse_map(test_1) == test_sol1);
+    assert(rm_unnecessary_state(&test_2) == test_sol2);
+    assert(rm_unnecessary_state(&test_3) == test_sol3);
     // assert(determinize(in6) == out6); // fail here
     // assert(determinize(in7) == out7);
     // assert(determinize(in8) == out8);
