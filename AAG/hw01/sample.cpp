@@ -43,68 +43,13 @@ struct DFA {
 
 #endif
 
-void print_dfa(const DFA& dfa) {
-    cout << "dfa" << endl;
-    cout << "dfa states:";
-    for (auto s:dfa.m_States) {
-        cout << " " << s;
-    }
-    cout << endl;
-    cout << "dfa alphabet:";
-    for (auto a:dfa.m_Alphabet) {
-        cout << " " << a;
-    }
-    cout << endl;
-    cout << "dfa translation:";
-    for (auto t:dfa.m_Transitions) {
-        cout << " (" << t.first.first << "," << t.first.second << ") :" << t.second << " ";
-    }
-    cout << endl;
-    cout << "dfa intial state: " << dfa.m_InitialState << endl;
-    cout << "dfa final states:";
-    for (auto s:dfa.m_FinalStates) {
-        cout << " " << s;
-    }
-    cout << endl;
-};
-
-void print_set(const set<State>& states) {
-    cout << "necessary states ";
-    for (auto const& s:states) {
-        cout << s << " ";
-    }
-    cout << endl;
-}
-
-void print_map(const map<pair<State,Symbol>,State>& transitions) {
-    cout << "dfa translation:";
-    for (auto t:transitions) {
-        cout << " (" << t.first.first << "," << t.first.second << ") :" << t.second << " ";
-    }
-    cout << endl;
-}
-
-void print_map2(const map<pair<State,Symbol>,set<State>>& transitions) {
-    cout << "dfa translation:";
-    for (const auto& t:transitions) {
-        cout << " (" << t.first.first << "," << t.first.second << ") : ";
-        for (const auto& p: t.second) {
-            cout << p << " ";
-        }
-    }
-    cout << endl;
-}
-
 DFA convert_to_DFA(const MISNFA& nfa) {
     DFA dfa = {};
     dfa.m_Alphabet = nfa.m_Alphabet;
-    queue<set<State>> newStates;
-    vector<set<State>> mapping;
-    
+    queue<set<State>> newStates = {};
+    vector<set<State>> mapping = {};
     newStates.push(nfa.m_InitialStates);
     mapping.push_back(nfa.m_InitialStates);
-
-
     dfa.m_InitialState = 0;
 
     while (!newStates.empty()) {
@@ -113,7 +58,8 @@ DFA convert_to_DFA(const MISNFA& nfa) {
         bool final_state = false;
         for (auto s:state) {
             if (nfa.m_FinalStates.find(s) != nfa.m_FinalStates.end()) {
-                final_state = true; break;
+                final_state = true; 
+                break;
             }
         }
 
@@ -129,21 +75,10 @@ DFA convert_to_DFA(const MISNFA& nfa) {
             connection = {};
             for (auto s:state) {
                 if (nfa.m_Transitions.find(make_pair(s, a)) != nfa.m_Transitions.end()) {
-                    // cout << "MORE " << s << ", " << a << ": ";
-                    // auto poo = nfa.m_Transitions.at(make_pair(s, a));
-                    // for (auto p:poo) {
-                    //     cout << p << " ";
-                    // }
-                    // cout << endl;
                     connection.insert(nfa.m_Transitions.at(make_pair(s, a)).begin(), nfa.m_Transitions.at(make_pair(s, a)).end());
                 }
             }
             if (!connection.empty()) {
-                // cout << "CONNECTION: ";
-                // for (auto c:connection) {
-                //     cout << c << " ";
-                // }
-                // cout << endl;
                 if (find(mapping.begin(), mapping.end(), connection) == mapping.end()) {
                     mapping.push_back(connection);
                     newStates.push(connection);
@@ -153,12 +88,10 @@ DFA convert_to_DFA(const MISNFA& nfa) {
             }
         }
     }
-    // print_dfa(dfa);
     return dfa;
 };
 
 map<pair<State, Symbol>,set<State>> reverse_map(const map<pair<State, Symbol>,State> & o_map) {
-    // print_map(o_map);
     map<pair<State, Symbol>,set<State>> r_map = {};
     for (auto const& [key, val]:o_map) {
         if (r_map.find(make_pair(val, key.second)) == r_map.end()) {
@@ -168,13 +101,11 @@ map<pair<State, Symbol>,set<State>> reverse_map(const map<pair<State, Symbol>,St
             r_map.at(make_pair(val, key.second)).insert(key.first);
         }
     }
-    // print_map2(r_map);
     return r_map;
 }
 
 set<State> find_necessaryStates(DFA * dfa,const map<pair<State, Symbol>,set<State>>& r_transitions) {
     set<State> necessaryStates = {};
-    // print_map2(r_transitions);
     for (auto const& fs:dfa->m_FinalStates) {
         queue<State> state = {};
         state.push(fs);
@@ -184,9 +115,6 @@ set<State> find_necessaryStates(DFA * dfa,const map<pair<State, Symbol>,set<Stat
             state.pop();
             for (auto const& a:dfa->m_Alphabet) {
                 if (r_transitions.find(make_pair(s, a)) != r_transitions.end()) {
-                    // cout << "MEME ";
-                    // print_set(r_transitions.at(make_pair(s, a)));
-                    // print_set(necessaryStates);
                     set<State> nextStates = r_transitions.at(make_pair(s, a));
                     for (const auto &ns:nextStates) {
                         if (necessaryStates.find(ns) == necessaryStates.end()) {
@@ -198,7 +126,6 @@ set<State> find_necessaryStates(DFA * dfa,const map<pair<State, Symbol>,set<Stat
             }
         }
     }
-    // print_set(necessaryStates);
     return necessaryStates;
 }
 
@@ -249,19 +176,12 @@ void dumb_mapping(DFA * dfa) {
 DFA rm_unnecessary_state(DFA * dfa) {
     set<State> final_stages = dfa->m_FinalStates;
     map<pair<State, Symbol>,set<State>> r_transitions = reverse_map(dfa->m_Transitions);
-
-    // find necessary states
     set<State> necessaryStates = find_necessaryStates(dfa, r_transitions);
-    
-    // print_set(necessaryStates);
-
-    // rm unnecessary states
     set<State> states = dfa->m_States;
-    for (auto const& state:states) { // FIXME Cannot! for and rm, change to queue
+
+    for (auto const& state:states) {
         if (necessaryStates.find(state) == necessaryStates.end()) {
-            // one state machine
             if (state == dfa->m_InitialState) {
-                // printf("MORE\n");
                 dfa->m_States = {};
                 dfa->m_States.insert(state);
                 dfa->m_Transitions = {};
@@ -273,7 +193,6 @@ DFA rm_unnecessary_state(DFA * dfa) {
         }
     }
     dumb_mapping(dfa);
-    // print_dfa(*dfa);
     return *dfa;
 }
 
