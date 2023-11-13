@@ -57,12 +57,28 @@ def main(args: argparse.Namespace) -> float:
     # in the training data. A term is every maximal sequence of at least 1 word character,
     # where a word character corresponds to a regular expression `\w`.
 
+    # terms = {}
+    # for doc in train_data:
+    #     for w in find_terms(doc):
+    #         terms[w] = terms[w] + 1 if w in terms else 1
+    # terms = set(term for term, count in terms.items() if count > 1)
+    # print(f"Number of unique terms with at least two occurrences: {len(terms)}")
+
     terms = {}
-    for doc in train_data:
+    docs_terms = {}
+    for i, doc in enumerate(train_data):
+        doc_terms = {}
         for w in find_terms(doc):
+            doc_terms[w] = doc_terms[w] + 1 if w in doc_terms else 1
             terms[w] = terms[w] + 1 if w in terms else 1
-    terms = [term for term, count in terms.items() if count > 1]
+        docs_terms[i] = doc_terms
+    terms = {term: count for term, count in terms.items() if count > 1}
     print(f"Number of unique terms with at least two occurrences: {len(terms)}")
+
+    # for k, v in docs_terms.items():
+    #     print(k, " -:- ")
+    #     for x, y in v.items():
+    #         print(x, " : ", v, end="\n")
 
     # TODO: For each document, compute its features as
     # - term frequency (TF), if `args.tf` is set (term frequency is
@@ -78,31 +94,31 @@ def main(args: argparse.Namespace) -> float:
     def make_tf(data, terms):
         tfs = []
         if args.tf:
-            for doc in data:
-                doc = find_terms(doc)
+            for _, doc in data.items():
                 tfr = []
                 n_terms = 0
-                for t in terms:
-                    n_t = doc.count(t)
+                doc_ = set(doc)
+                for t, _ in terms.items():
+                    n_t = doc[t] if t in doc_ else 0
                     n_terms += n_t
                     tfr.append(n_t)
                 tfs.append(np.array(tfr) / n_terms)
         else:
-            for doc in data:
-                doc = find_terms(doc)
-                tfs.append([1 if doc.count(t) else 0 for t in terms])
+            for _, doc in data.items():
+                doc_ = set(doc)
+                tfs.append([1 if t in doc_ else 0 for t, _ in terms.items()])
         return np.array(tfs)
 
-    tfs = make_tf(train_data, terms)
+    tfs = make_tf(docs_terms, terms)
 
     if args.idf:
         idfs = []
         doc_num = len(train_data)
         for t in terms:
-            doc_num_t = np.sum([1 for d in train_data if t in find_terms(d)])
-            idfs.append(np.log(doc_num/max(1, doc_num_t)))
+            doc_num_t = np.sum([1 for _, d in docs_terms.items() if t in d])
+            idfs.append(np.log(doc_num/(doc_num_t+1)))
         idfs = np.array(idfs)
-        tfs = tfs @ idfs
+        tfs = tfs * idfs
 
     # TODO: Train a `sklearn.linear_model.LogisticRegression(solver="liblinear", C=10_000)`
     # model on the train set, and classify the test set.
@@ -110,12 +126,17 @@ def main(args: argparse.Namespace) -> float:
     clf = sklearn.linear_model.LogisticRegression(solver="liblinear", C=10_000)
     clf.fit(tfs, train_target)
 
-    tfs_test = make_tf(test_data, terms)
+    test_docs_terms = {}
+    for i, doc in enumerate(test_data):
+        doc_terms = {}
+        for w in find_terms(doc):
+            doc_terms[w] = doc_terms[w] + 1 if w in doc_terms else 1
+        test_docs_terms[i] = doc_terms
+
+    tfs_test = make_tf(test_docs_terms, terms)
 
     if args.idf:
-        tfs_test = tfs_test @ idfs
-
-    # print(tfs_test)
+        tfs_test = tfs_test * idfs
 
     test_preds = clf.predict(tfs_test)
 
