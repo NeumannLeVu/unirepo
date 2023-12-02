@@ -45,36 +45,36 @@ class MNIST:
         self.data = self.data.reshape([-1, 28*28]).astype(float)
 
 def neighbours_distances(X, y, t, p):
-    distances = np.sum(np.abs(X - t) ** p, axis=1) ** 1/p
+    # distances = np.sum(np.abs(X - t) ** p, axis=1) ** (1/p)
+    distances = np.linalg.norm(X - t, ord=p, axis=1)
     labeled = np.vstack((distances, y)).T
     return labeled[labeled[:,0].argsort()]
 
-def uniform_weights(data, k):
-    preds = np.array([x[:k, 1:].flatten() for x in data])
+def uniform_weights(distances, k):
+    preds = np.array([x[:k, 1:].flatten() for x in distances])
     return np.array([np.argmax(np.bincount(x)) for x in preds.astype(np.int64)])
 
-def inverse_weights(data, k, target_classes):
-    weights = np.array([1/x[:k, :1].flatten() for x in data])
-    weights = weights / np.sum(weights, axis=1).reshape(-1, 1)
-    ytrain = np.array([x[:k, 1:].flatten() for x in data])
+def inverse_weights(distances, k, target_classes):
+    weights = np.array([1/x[:k, :1].flatten() for x in distances])
+    weights = weights / np.sum(weights, axis=1, keepdims=True)
+    ytrain = np.array([x[:k, 1:].flatten() for x in distances]).astype(int)
     class_distribution = np.zeros((weights.shape[0], len(target_classes)))
 
     for i in range(ytrain.shape[0]):
         for j in range(ytrain.shape[1]):
-            class_distribution[i][int(ytrain[i][j])] += weights[i][j]
+            class_distribution[i][ytrain[i][j]] += weights[i][j]
     return np.argmax(class_distribution, axis=1)
 
-def softmax_weights(data, k, target_classes):
-    weights = np.array([x[:k, :1].flatten() for x in data])
+def softmax_weights(distances, k, target_classes):
+    weights = np.array([x[:k, :1].flatten() for x in distances])
     weights = np.exp(-weights)
     weights /= np.sum(weights, axis=1, keepdims=True)
-    ytrain = np.array([x[:k, 1:].flatten() for x in data])
-
+    ytrain = np.array([x[:k, 1:].flatten() for x in distances]).astype(int)
     class_distribution = np.zeros((weights.shape[0], len(target_classes)))
 
     for i in range(ytrain.shape[0]):
         for j in range(ytrain.shape[1]):
-            class_distribution[i][int(ytrain[i][j])] += weights[i][j]
+            class_distribution[i][ytrain[i][j]] += weights[i][j]
     return np.argmax(class_distribution, axis=1)
 
 def main(args: argparse.Namespace) -> float:
