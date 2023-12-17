@@ -38,18 +38,18 @@ struct CNonTerminal {
     // use to take the rule number, but won't be 
     // taken in consideration when used in map
     size_t ruleIndex;
-    // bool empty;
+    bool empty;
 
-    CNonTerminal() : ruleIndex(-1) {} // : empty(true) {} // rm "-"
+    CNonTerminal() : ruleIndex(-1), empty(true) {}
 
     CNonTerminal(const Symbol& name, size_t index)
-    : nonTerminal(name), ruleIndex(index) {}// , empty(true) {}
+    : nonTerminal(name), ruleIndex(index), empty(true) {}
 
-    // void setNonTerminal(const Symbol& name, size_t index) {
-    //     nonTerminal = name;
-    //     ruleIndex = index;
-    //     empty = false;
-    // }
+    void setNonTerminal(const Symbol& name, size_t index) {
+        nonTerminal = name;
+        ruleIndex = index;
+        empty = false;
+    }
 
     bool operator<(const CNonTerminal& other) const{
         return this->nonTerminal < other.nonTerminal;
@@ -62,21 +62,17 @@ struct CNonTerminal {
 };
 
 struct CNonTerminalData {
-    int x1, y1;
+    int x1, y1, x2, y2;
     CNonTerminal N1, N2;
 
-    CNonTerminalData() : x1(-1), y1(-1) {}
+    CNonTerminalData() : x1(-1), y1(-1), x2(-1), y2(-1) {}
 
-    CNonTerminalData(int x, int y, const CNonTerminal& A, const CNonTerminal& B)
-    : x1(x), y1(y), N1(A), N2(B) {}
-
-    pair<int, int> buddyCell(int x, int y) {
-        return make_pair(x1 + y + 1, y1 - y - 1);
-    }
+    CNonTerminalData(int x, int y, int u, int v, const CNonTerminal& A, const CNonTerminal& B)
+    : x1(x), y1(y), x2(u), y2(v), N1(A), N2(B) {}
 
     friend std::ostream& operator<<(std::ostream& os, const CNonTerminalData& obj) {
         os << "(" << obj.x1 << "," << obj.y1 
-        << "), N1: " << obj.N1 << ", N2: " << obj.N2;
+        << "), N1: " << obj.N1 << ", (" << obj.x2 << "," << obj.y2 << "), N2: " << obj.N2;
         return os;
     }
 };
@@ -90,8 +86,9 @@ vector<CNonTerminal> findRules(const Grammar& grammar, const vector<Symbol>& sym
 
     for(size_t i = 0; i < grammar.m_Rules.size(); ++i) {
         if(grammar.m_Rules[i].second == symbol) {
-            N.nonTerminal = grammar.m_Rules[i].first;
-            N.ruleIndex = i;
+            N.setNonTerminal(grammar.m_Rules[i].first, i);
+            // N.nonTerminal = grammar.m_Rules[i].first;
+            // N.ruleIndex = i;
             foundRules.emplace_back(N);
         }
     }
@@ -102,8 +99,8 @@ void printTable(const Table& table) { // FIXME debug only
     cout << "TABLE:" << endl;
     for(const auto& row : table) {
         for(const auto& cell : row) {
-            cout << "|";
-            if(cell.empty()) {cout << "--";}
+            cout << "| ";
+            if(cell.empty()) {cout << "-- ";}
             for(const auto& tuple : cell) {
                 cout << tuple.first << " "; // << " [" << tuple.second << "] ";
             }
@@ -166,11 +163,16 @@ Table CYK(const Grammar& grammar, const Word& word) {
                     for(const auto& N : p) { 
                         cout << " " << N; // FIXME debug only
                         symbol.emplace_back(N.nonTerminal); 
-                    } cout << " |";
+                    } 
                     vector<CNonTerminal> nonTerminals = findRules(grammar, symbol);
-                    for(auto N : nonTerminals) {
-                        table[j][i].insert({N, CNonTerminalData(j, i, p[0], p[1])});
+
+                    for(const auto& n : nonTerminals) {
+                        if(table[j][i].find(n) != table[j][i].end()) {
+                            table[j][i].erase(n);
+                        }
+                        table[j][i][n] = CNonTerminalData(x1, y1, x2, y2, p[0], p[1]);
                     }
+                    cout << " |";
                 }
             }
             cout << endl;
@@ -180,21 +182,79 @@ Table CYK(const Grammar& grammar, const Word& word) {
     return table;
 }
 
-vector<size_t> backTracing(const Grammar& grammar, const Table& table) {
-    auto endCell = table[0][table.size()-1];
-    CNonTerminal initSymbol;
-    for(const auto& n : endCell) {
-        if(n.first.nonTerminal == grammar.m_InitialSymbol) {
-            initSymbol = n.first;
+CNonTerminal findSymbol(const Cell& cell, Symbol symbol) {
+    for(const auto& n : cell) {
+        if(n.first.nonTerminal == symbol) {
+            return n.first;
         }
     }
+    return CNonTerminal();
+}
 
-    if (initSymbol.ruleIndex == -1) { return {}; }
+bool lastNode(const CNonTerminalData& cell) {  
+    return cell.N1.empty and cell.N2.empty;
+}
 
-    vector<size_t> path = {initSymbol.ruleIndex};
-    stack<size_t> s;
-    // s.push(endCell[])
-    return {};
+vector<size_t> backTracing(const Grammar& grammar, const Table& table) {
+    int x = 0, y = table.size()-1;
+    auto endCell = table[x][y];
+    
+    CNonTerminal currSymbol = findSymbol(endCell, grammar.m_InitialSymbol);
+    if(currSymbol.empty) { return {}; }
+
+    vector<size_t> path = {};
+    auto currCell = endCell[currSymbol];
+
+    stack<CNonTerminalData> s;
+    s.push(currCell);
+
+    cout << "ROOT: " << currCell << endl;
+
+    int t = 0;
+    while(!s.empty()) {
+        // cout << currCell << " " << lastNode(currCell) << endl;
+        // auto prevCell = CNonTerminal();
+        
+        while(!lastNode(currCell)) {
+            // cout << "(" << x << "," << y << ")" << endl;
+            cout << "VLOZENO v left: " << currSymbol << endl;
+            path.emplace_back(currSymbol.ruleIndex);
+            x = currCell.x1, y = currCell.y1;
+            // prevCell.setNonTerminal(currCell.N1.nonTerminal, currCell.N1.ruleIndex); 
+            auto leftCell = table[x][y];
+            currSymbol = currCell.N1;
+            currCell = leftCell[currSymbol];
+            s.push(currCell);
+            cout << "LEFT: " << currCell << endl;
+            t++;
+        }
+
+        currCell = s.top();
+        s.pop();
+        // cout << "COOL: (" << x << "," << y << "): " << ", " << currCell << endl;
+        cout << "COOL: " << currSymbol << ", " << currCell << endl;
+        if(!currSymbol.empty) {
+            cout << "VLOZENO: " << currSymbol << endl;
+            path.emplace_back(currSymbol.ruleIndex);
+        }
+        
+        if(currCell.x2 < 0 or currCell.y2 < 0) {
+            currSymbol.empty = true;
+            continue; 
+        }
+        currSymbol.setNonTerminal(currCell.N2.nonTerminal, currCell.N2.ruleIndex);
+        auto rightCell = table[currCell.x2][currCell.y2];
+        currCell = rightCell[currCell.N2];
+        s.push(currCell);
+        cout << "RIGHT: " << currCell << endl;
+        t++;
+        if(t > 10) break;
+    }
+    cout << endl << "path: ";
+    for(const auto &p : path) {
+        cout << p << " ";
+    } cout << endl;
+    return path;
 }
 
 std::vector<size_t> trace(const Grammar& grammar, const Word& word) {
