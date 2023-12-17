@@ -33,22 +33,24 @@ struct Grammar {
 };
 #endif
 
+// struct for nonterminals that contains symbol,
+// symbol index in vector of rules (but same symbols 
+// with different rule index will be considered as one
+// entity) and bool to check whether it is an symbol
 struct CNonTerminal {
     Symbol nonTerminal;
-    // use to take the rule number, but won't be 
-    // taken in consideration when used in map
     size_t ruleIndex;
-    bool empty;
+    bool isEmpty;
 
-    CNonTerminal() : ruleIndex(-1), empty(true) {}
+    CNonTerminal() : ruleIndex(-1), isEmpty(true) {}
 
     CNonTerminal(const Symbol& name, size_t index)
-    : nonTerminal(name), ruleIndex(index), empty(true) {}
+    : nonTerminal(name), ruleIndex(index), isEmpty(false) {}
 
     void setNonTerminal(const Symbol& name, size_t index) {
         nonTerminal = name;
         ruleIndex = index;
-        empty = false;
+        isEmpty = false;
     }
 
     bool operator<(const CNonTerminal& other) const{
@@ -61,6 +63,9 @@ struct CNonTerminal {
     }
 };
 
+// struct for nonterminals data in a cell which 
+// includes of left next nonterminal and right
+// next nonterminal and their positions
 struct CNonTerminalData {
     int x1, y1, x2, y2;
     CNonTerminal N1, N2;
@@ -80,6 +85,7 @@ struct CNonTerminalData {
 using Cell = map<CNonTerminal, CNonTerminalData>;
 using Table = vector<vector<Cell>>;
 
+// find nonterminals that create given symbol
 vector<CNonTerminal> findRules(const Grammar& grammar, const vector<Symbol>& symbol) {
     vector<CNonTerminal> foundRules = {};
     CNonTerminal N;
@@ -87,41 +93,38 @@ vector<CNonTerminal> findRules(const Grammar& grammar, const vector<Symbol>& sym
     for(size_t i = 0; i < grammar.m_Rules.size(); ++i) {
         if(grammar.m_Rules[i].second == symbol) {
             N.setNonTerminal(grammar.m_Rules[i].first, i);
-            // N.nonTerminal = grammar.m_Rules[i].first;
-            // N.ruleIndex = i;
             foundRules.emplace_back(N);
         }
     }
     return foundRules;
 }
 
-void printTable(const Table& table) { // FIXME debug only
+// print table for debug purposes
+void printTable(const Table& table) { 
     cout << "TABLE:" << endl;
     for(const auto& row : table) {
         for(const auto& cell : row) {
             cout << "| ";
-            if(cell.empty()) {cout << "-- ";}
-            for(const auto& tuple : cell) {
-                cout << tuple.first << " "; // << " [" << tuple.second << "] ";
-            }
-        }
-        cout << endl;
+            if(cell.empty()) cout << "-- "; // if empty cell
+            for(const auto& tuple : cell)
+                cout << tuple.first << " ";
+        } cout << endl;
     }
 }
 
+// find all nonterminals from cell
 vector<CNonTerminal> getNonTerminals(const Cell& cell) {
     vector<CNonTerminal> nonTerminals = {};
-    if(!cell.empty()) {
-        for(const auto &c : cell) {
+    if(!cell.empty())
+        for(const auto &c : cell)
             nonTerminals.emplace_back(c.first);
-        }
-    }
     return nonTerminals;
 }
 
+// cartesian products of nonterminals from two cells
+// if exists else empty
 vector<vector<CNonTerminal>> cart_prod(const Cell& cell1, const Cell& cell2) {
-    vector<CNonTerminal> N1 = getNonTerminals(cell1);
-    vector<CNonTerminal> N2 = getNonTerminals(cell2);
+    vector<CNonTerminal> N1 = getNonTerminals(cell1), N2 = getNonTerminals(cell2);
     vector<vector<CNonTerminal>> NPairs = {};
     if(!N1.empty() and !N2.empty()) {
         for(const auto& n1 : N1) {
@@ -134,6 +137,7 @@ vector<vector<CNonTerminal>> cart_prod(const Cell& cell1, const Cell& cell2) {
     return NPairs;
 }
 
+// CYK algorithm
 Table CYK(const Grammar& grammar, const Word& word) {
     size_t tableSize = word.size();
     Table table(tableSize, vector<Cell>(tableSize));
@@ -142,139 +146,107 @@ Table CYK(const Grammar& grammar, const Word& word) {
     size_t row = 0;
     for(auto w : word) {
         vector<CNonTerminal> nonTerminals = findRules(grammar, {w});
-        for(auto N : nonTerminals) {
+        for(auto N : nonTerminals)
             table[row][0].insert({N, CNonTerminalData()});
-        }
-        row++;
+        ++row;
     }
 
     // fill the table
-    for(size_t i = 1; i < tableSize; ++i) {
-        for(size_t j = 0; j < tableSize - i; ++j) {
-            // cout << "Column " << i << " :";
+    for(size_t i = 1; i < tableSize; ++i)
+        for(size_t j = 0; j < tableSize - i; ++j)
             for(size_t k = 0; k < i; ++k) {
-                // TODO
                 int x1 = j, y1 = k, x2 = j+k+1, y2 = i-k-1;
-                // 1) return a vector of possible pairs => cartesian product
+                // 1) return a vector of possible pairs
                 vector<vector<CNonTerminal>> pairs = cart_prod(table[x1][y1], table[x2][y2]);
-                // 2) for each pair find rule => if found then cell(first coord, N1, N2) else empty cell
+                // 2) for each pair find rule if exists then create a cell else empty cell
                 for(const auto& p : pairs) {
-                    vector<Symbol> symbol = {};
-                    for(const auto& N : p) { 
-                        // cout << " " << N; // FIXME debug only
-                        symbol.emplace_back(N.nonTerminal); 
-                    } 
-                    vector<CNonTerminal> nonTerminals = findRules(grammar, symbol);
+                    // convert CNonTerminal to Symbol
+                    vector<Symbol> symbols = {};
+                    for(const auto& N : p)
+                        symbols.emplace_back(N.nonTerminal); 
 
+                    vector<CNonTerminal> nonTerminals = findRules(grammar, symbols);
+                    // create a cell if a rule is found
                     for(const auto& n : nonTerminals) {
-                        if(table[j][i].find(n) != table[j][i].end()) {
+                        // because S(0) == S(1) in hash map, but they
+                        // lead to different path
+                        if(table[j][i].find(n) != table[j][i].end())
                             table[j][i].erase(n);
-                        }
                         table[j][i][n] = CNonTerminalData(x1, y1, x2, y2, p[0], p[1]);
                     }
-                    // cout << " |";
                 }
             }
-            // cout << endl;
-        }
-    }
     // printTable(table);
     return table;
 }
 
+// find a nonterminal symbol in a cell
 CNonTerminal findSymbol(const Cell& cell, Symbol symbol) {
-    for(const auto& n : cell) {
-        if(n.first.nonTerminal == symbol) {
+    for(const auto& n : cell) 
+        if(n.first.nonTerminal == symbol)
             return n.first;
-        }
-    }
     return CNonTerminal();
 }
 
-bool lastNode(const CNonTerminalData& cell) {  
-    return cell.N1.empty and cell.N2.empty;
+// check if last node in a tree like structure
+bool lastNode(const CNonTerminalData& cell) {
+    return cell.N1.isEmpty and cell.N2.isEmpty;
 }
 
+// traverse the table cells as tree like structure
 vector<size_t> backTracing(const Grammar& grammar, const Table& table) {
     int x = 0, y = table.size()-1;
     auto endCell = table[x][y];
-    
-    CNonTerminal currSymbol = findSymbol(endCell, grammar.m_InitialSymbol);
-    if(currSymbol.empty) { return {}; }
+    // if initial nonterminal not in the end cell path does not exist
+    CNonTerminal currSymbol = findSymbol(endCell, grammar.m_InitialSymbol); // root
+    if(currSymbol.isEmpty) { return {}; }
 
     vector<size_t> path = {};
     auto currCell = endCell[currSymbol];
-
     stack<CNonTerminalData> s;
     s.push(currCell);
 
-    // cout << "ROOT: " << currCell << endl;
-
     while(!s.empty()) {
-        // cout << currCell << " " << lastNode(currCell) << endl;
-        // auto prevCell = CNonTerminal();
-        
-        while(!lastNode(currCell)) {
-            // cout << "(" << x << "," << y << ")" << endl;
-            // cout << "VLOZENO v left: " << currSymbol << endl;
+        while(!lastNode(currCell)) { // left nodes
             path.emplace_back(currSymbol.ruleIndex);
             x = currCell.x1, y = currCell.y1;
-            // prevCell.setNonTerminal(currCell.N1.nonTerminal, currCell.N1.ruleIndex); 
-            auto leftCell = table[x][y];
             currSymbol = currCell.N1;
+            auto leftCell = table[x][y];
             currCell = leftCell[currSymbol];
             s.push(currCell);
-            // cout << "LEFT: " << currCell << endl;
         }
-
-        currCell = s.top();
+        currCell = s.top(); 
         s.pop();
-        // cout << "COOL: (" << x << "," << y << "): " << ", " << currCell << endl;
-        // cout << "COOL: " << currSymbol << ", " << currCell << endl;
-        if(!currSymbol.empty) {
-            // cout << "VLOZENO: " << currSymbol << endl;
-            path.emplace_back(currSymbol.ruleIndex);
-        }
-        
+        if(!currSymbol.isEmpty) path.emplace_back(currSymbol.ruleIndex);
+        // right node does not exist
         if(currCell.x2 < 0 or currCell.y2 < 0) {
-            currSymbol.empty = true;
+            currSymbol.isEmpty = true;
             continue; 
         }
         currSymbol.setNonTerminal(currCell.N2.nonTerminal, currCell.N2.ruleIndex);
         auto rightCell = table[currCell.x2][currCell.y2];
         currCell = rightCell[currCell.N2];
         s.push(currCell);
-        // cout << "RIGHT: " << currCell << endl;
     }
-    // cout << endl << "path: ";
-    // for(const auto &p : path) {
-    //     cout << p << " ";
-    // } cout << endl;
     return path;
 }
 
-std::vector<size_t> trace(const Grammar& grammar, const Word& word) {
-    // TODO check epsilon
-    vector<size_t> path = {};
-    if(word.empty()) {
-        vector<CNonTerminal> epsilonRule = findRules(grammar, {word});
-        if(!epsilonRule.empty()) {
-            // cout << "found!" << endl;
-            path.emplace_back(epsilonRule[0].ruleIndex);
-        }
-        return path;
-    }
+// check epsilon rule
+vector<size_t> findEpsilon(const Grammar& grammar, const Word& word) {
+    vector<CNonTerminal> epsilonRule = findRules(grammar, {word});
+    if(!epsilonRule.empty())
+        return {epsilonRule[0].ruleIndex};    
+    return {};
+}
 
+std::vector<size_t> trace(const Grammar& grammar, const Word& word) {
+    // check epsilon rule
+    if(word.empty())
+        return findEpsilon(grammar, word);
     // CYK
     Table table = CYK(grammar, word);
     // implement backtracing
-    // generated rules should be a kind of a tree => recursion
-    path = backTracing(grammar, table);
-
-    // if(path.empty()) cout << "NOT found!" << endl;
-    // else cout << "found!" << endl;
-
-    return path;
+    return backTracing(grammar, table);;
 }
 
 #ifndef __PROGTEST__
