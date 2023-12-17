@@ -71,8 +71,8 @@ struct CNonTerminalData {
     : x1(x), y1(y), x2(u), y2(v), N1(A), N2(B) {}
 
     friend std::ostream& operator<<(std::ostream& os, const CNonTerminalData& obj) {
-        os << "(" << obj.x1 << "," << obj.y1 
-        << "), N1: " << obj.N1 << ", (" << obj.x2 << "," << obj.y2 << "), N2: " << obj.N2;
+        os << "(" << obj.x1 << "," << obj.y1 << "), N1: " << obj.N1 
+        << ", (" << obj.x2 << "," << obj.y2 << "), N2: " << obj.N2;
         return os;
     }
 };
@@ -151,7 +151,7 @@ Table CYK(const Grammar& grammar, const Word& word) {
     // fill the table
     for(size_t i = 1; i < tableSize; ++i) {
         for(size_t j = 0; j < tableSize - i; ++j) {
-            cout << "Column " << i << " :";
+            // cout << "Column " << i << " :";
             for(size_t k = 0; k < i; ++k) {
                 // TODO
                 int x1 = j, y1 = k, x2 = j+k+1, y2 = i-k-1;
@@ -161,7 +161,7 @@ Table CYK(const Grammar& grammar, const Word& word) {
                 for(const auto& p : pairs) {
                     vector<Symbol> symbol = {};
                     for(const auto& N : p) { 
-                        cout << " " << N; // FIXME debug only
+                        // cout << " " << N; // FIXME debug only
                         symbol.emplace_back(N.nonTerminal); 
                     } 
                     vector<CNonTerminal> nonTerminals = findRules(grammar, symbol);
@@ -172,13 +172,13 @@ Table CYK(const Grammar& grammar, const Word& word) {
                         }
                         table[j][i][n] = CNonTerminalData(x1, y1, x2, y2, p[0], p[1]);
                     }
-                    cout << " |";
+                    // cout << " |";
                 }
             }
-            cout << endl;
+            // cout << endl;
         }
     }
-    printTable(table);
+    // printTable(table);
     return table;
 }
 
@@ -208,16 +208,15 @@ vector<size_t> backTracing(const Grammar& grammar, const Table& table) {
     stack<CNonTerminalData> s;
     s.push(currCell);
 
-    cout << "ROOT: " << currCell << endl;
+    // cout << "ROOT: " << currCell << endl;
 
-    int t = 0;
     while(!s.empty()) {
         // cout << currCell << " " << lastNode(currCell) << endl;
         // auto prevCell = CNonTerminal();
         
         while(!lastNode(currCell)) {
             // cout << "(" << x << "," << y << ")" << endl;
-            cout << "VLOZENO v left: " << currSymbol << endl;
+            // cout << "VLOZENO v left: " << currSymbol << endl;
             path.emplace_back(currSymbol.ruleIndex);
             x = currCell.x1, y = currCell.y1;
             // prevCell.setNonTerminal(currCell.N1.nonTerminal, currCell.N1.ruleIndex); 
@@ -225,16 +224,15 @@ vector<size_t> backTracing(const Grammar& grammar, const Table& table) {
             currSymbol = currCell.N1;
             currCell = leftCell[currSymbol];
             s.push(currCell);
-            cout << "LEFT: " << currCell << endl;
-            t++;
+            // cout << "LEFT: " << currCell << endl;
         }
 
         currCell = s.top();
         s.pop();
         // cout << "COOL: (" << x << "," << y << "): " << ", " << currCell << endl;
-        cout << "COOL: " << currSymbol << ", " << currCell << endl;
+        // cout << "COOL: " << currSymbol << ", " << currCell << endl;
         if(!currSymbol.empty) {
-            cout << "VLOZENO: " << currSymbol << endl;
+            // cout << "VLOZENO: " << currSymbol << endl;
             path.emplace_back(currSymbol.ruleIndex);
         }
         
@@ -246,27 +244,35 @@ vector<size_t> backTracing(const Grammar& grammar, const Table& table) {
         auto rightCell = table[currCell.x2][currCell.y2];
         currCell = rightCell[currCell.N2];
         s.push(currCell);
-        cout << "RIGHT: " << currCell << endl;
-        t++;
-        if(t > 10) break;
+        // cout << "RIGHT: " << currCell << endl;
     }
-    cout << endl << "path: ";
-    for(const auto &p : path) {
-        cout << p << " ";
-    } cout << endl;
+    // cout << endl << "path: ";
+    // for(const auto &p : path) {
+    //     cout << p << " ";
+    // } cout << endl;
     return path;
 }
 
 std::vector<size_t> trace(const Grammar& grammar, const Word& word) {
-    // TODO check empty word
+    // TODO check epsilon
+    vector<size_t> path = {};
+    if(word.empty()) {
+        vector<CNonTerminal> epsilonRule = findRules(grammar, {word});
+        if(!epsilonRule.empty()) {
+            // cout << "found!" << endl;
+            path.emplace_back(epsilonRule[0].ruleIndex);
+        }
+        return path;
+    }
+
     // CYK
     Table table = CYK(grammar, word);
     // implement backtracing
     // generated rules should be a kind of a tree => recursion
-    vector<size_t> path = backTracing(grammar, table);
+    path = backTracing(grammar, table);
 
-    if(path.empty()) cout << "NOT found!" << endl;
-    else cout << "found!" << endl;
+    // if(path.empty()) cout << "NOT found!" << endl;
+    // else cout << "found!" << endl;
 
     return path;
 }
