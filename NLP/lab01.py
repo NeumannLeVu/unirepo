@@ -1,5 +1,5 @@
 """
-Python code for lab 01 and lab02 of the NLP course: https://ufal.mff.cuni.cz/courses/npfl124 
+Python code for lab01 and lab02 of the NLP course: https://ufal.mff.cuni.cz/courses/npfl124 
 at the MFF CUNI in the summer semester of 2024.
 """
 
@@ -137,6 +137,7 @@ def main():
 
     # lab02
     W = "To be or not to be that is the question"
+    # W = "hey nigga, yo small peepee"
     wp.get_W(W)
 
     title = f"the probability of unigrams of '{W}' is:"
