@@ -17,44 +17,103 @@ def read_file(file_path = 'corpus.txt'):
     with open(file_path, 'r', encoding='utf-8') as file:
         return file.read()
 
-def word_list(file):
-    return re.findall(r'\w+', file.lower())
+class WordProbability:
+    def __init__(self, corpus, smoothing=True, x=10):
+        self.words = self.word_list(corpus)
+        self.smoothing = smoothing
+        
+        self.freq = self.unigram_freq()
+        self.freq2 = self.bigram_freq()
 
-def unigram_freq(words):
-    return Counter(words)
+        self.freq_d = {key: value for key, value in self.freq.items()}
+        self.freq2_d = {key: value for key, value in self.freq2.items()}
 
-def make_bigram(words):
-    return [(words[i], words[i+1]) for i in range(len(words)-1)]
+        self.prob = self.unigram_prob()
+        self.prob2 = self.bigram_prob()
 
-def bigram_freq(words):
-    bigrams = make_bigram(words)
-    return Counter(bigrams)
+        self.prob_d = {key: value for key, value in self.prob}
+        self.prob2_d = {key: value for key, value in self.prob2}
 
-def unigram_prob(words, x=10):
-    """
-    Smoothing problem, if any p(w_i) = 0 => p(W) = 0.
-    We create p(w_i) = (c(w_i) + 1) / (N + |V|). 
-    Add x for words that are not in the vocabulary.
-    """
-    freq = unigram_freq(words)
-    N = sum(freq.values())
-    V = len(freq)
-    denom = N + V + x
-    probs = sorted([(word, (freq[word] + 1) / denom) for word in freq], key=lambda x: x[1], reverse=True)
-    return probs
+        self.W_list = None
+        self.W2_list = None
 
-def bigram_prob(words, x=10):
-    """
-    Smoothing problem, if any p(w_i-1|w_i) = 0 => p(W) = 0.
-    We create p(w_i|w_i-1) = (c(w_i-1, w_i) + 1) / (c(w_i-1) + |V|**2)
-    Add x for words that are not in the vocabulary.
-    """
-    freq = unigram_freq(words)
-    freq2 = bigram_freq(words)
-    V = len(freq)**2
-    denom = {word: freq[word] + V + x for word in freq}
-    probs = sorted([(word, (freq2[word] + 1) / denom[word[0]]) for word in freq2], key=lambda x: x[1], reverse=True)
-    return probs
+    def word_list(self, file):
+        return re.findall(r'\w+', file.lower())
+
+    def unigram_freq(self):
+        return Counter(self.words)
+    
+    def make_bigrams(self, words):
+        return [(words[i], words[i+1]) for i in range(len(words)-1)]
+    
+    def bigram_freq(self):
+        return Counter(self.make_bigrams(self.words))
+    
+    def unigram_prob(self, x=10):
+        """
+        Smoothing problem, if any p(w_i) = 0 => p(W) = 0.
+        We create p(w_i) = (c(w_i) + 1) / (N + |V|). 
+        Add x for words that are not in the vocabulary.
+        """
+        N = sum(self.freq_d.values())
+        V = len(self.freq_d)
+        denom = N
+
+        if self.smoothing:
+            denom += (V + x)
+            probs = sorted([(word, (self.freq_d[word] + 1) / denom) for word in self.freq_d], key=lambda x: x[1], reverse=True)
+            return probs
+        
+        probs = sorted([(word, (self.freq_d[word]) / denom) for word in self.freq_d], key=lambda x: x[1], reverse=True)
+        return probs
+
+    def bigram_prob(self, x=10):
+        """
+        Smoothing problem, if any p(w_i-1|w_i) = 0 => p(W) = 0.
+        We create p(w_i|w_i-1) = (c(w_i-1, w_i) + 1) / (c(w_i-1) + |V|**2)
+        Add x for words that are not in the vocabulary.
+        """
+        V = len(self.freq2_d)
+        if self.smoothing:
+            probs = sorted([(word, (self.freq2_d[word] + 1) / (self.freq_d[word[0]] + V + x)) for word in self.freq2_d], key=lambda x: x[1], reverse=True)
+            return probs
+        probs = sorted([(word, (self.freq2_d[word]) / self.freq_d[word[0]]) for word in self.freq2_d], key=lambda x: x[1], reverse=True)
+        return probs
+    
+    def get_W(self, W):
+        self.W_list = self.word_list(W)
+        self.W2_list = self.make_bigrams(self.W_list)
+
+    def get_prob_w(self, w, x):
+        N = sum(self.freq.values())
+        voc_size = len(self.freq_d)
+        if w in self.prob_d:
+            return self.prob_d[w]
+        return (1 / (N + voc_size + x))
+
+    def W_prob(self, x=10):
+        if self.W_list is None:
+            raise ValueError("No W_list set.")
+
+        W_p = 1
+        for w in self.W_list:
+            W_p *= self.get_prob_w(w, x)
+        return W_p
+
+    def get_prob_w2(self, w, x):
+        voc_size = len(self.freq2_d)
+        if w in self.prob2_d:
+            return self.prob2_d[w]
+        return (1 / (self.get_prob_w(w[0], x) + voc_size + x))
+
+    def W2_prob(self, x=10):
+        if self.W_list is None:
+            raise ValueError("No W_list set.")
+
+        W_p = self.get_prob_w(self.W_list[0], x)
+        for w in self.W2_list:
+            W_p *= self.get_prob_w2(w, x)
+        return W_p
 
 def print_list_of_tuples(lst, tit=None):
     if tit is not None:
@@ -64,58 +123,29 @@ def print_list_of_tuples(lst, tit=None):
         print(f"{i}) {item[0]}: {item[1]:.4f}")
     print()
 
-def W_prob(W_list, uni_pd, x=10):
-    W_p = 1
-    N = sum(value for value in uni_pd.values())
-    voc_size = len(uni_pd)
-    for w in W_list:
-        if (w in uni_pd):
-            W_p *= uni_pd[w]
-            continue
-        W_p *= (1 / (N + voc_size + x)) # smoothing
-    return W_p
-
-def W2_prob(W2_list, uni_pd, bi_pd, x=10):
-    W_p = uni_pd[W2_list[0][0]]
-    N = sum(value for value in uni_pd.values())
-    voc_size = len(uni_pd)
-    for w in W2_list:
-        if (w in bi_pd):
-            W_p *= bi_pd[w]
-            continue
-        if w[0] not in uni_pd:
-            p_w_i = (1 / (N + voc_size + x))
-        else:
-            p_w_i = uni_pd[w[0]]
-        W_p *= (1 / (p_w_i + voc_size**2 + x))
-    return W_p
-
 def main():
     # lab01
     corpus = read_file()
-    words = word_list(corpus)
+    wp = WordProbability(corpus)
     head = 5
 
-    uni_p = unigram_prob(words)
     title = f"the probability of the {head} most common unigrams:"
-    print_list_of_tuples(uni_p[:head], title)
+    print_list_of_tuples(wp.prob[:head], title)
 
-    bi_p = bigram_prob(words)
     title = f"the probability of the {head} most common bigrams:"
-    print_list_of_tuples(bi_p[:head], title)
+    print_list_of_tuples(wp.prob2[:head], title)
 
     # lab02
     W = "To be or not to be that is the question"
-    uni_pd = {key: value for key, value in uni_p}
-    bi_pd = {key: value for key, value in bi_p}
+    wp.get_W(W)
 
-    W_list = word_list(W)
-    W_p = W_prob(W_list, uni_pd)
-    print(f"The probability of unigrams of '{W}' is {W_p}")
+    title = f"the probability of unigrams of '{W}' is:"
+    print(f"{title} {wp.W_prob():.4e}")
+    print()
 
-    W2_list = make_bigram(W_list)
-    W_p = W2_prob(W2_list, uni_pd, bi_pd)
-    print(f"The probability of bigrams of '{W}' is {W_p}")
+    title = f"the probability of bigrams of '{W}' is:"
+    print(f"{title} {wp.W2_prob():.4e}")
+    print()
 
 if __name__ == '__main__':
     main()
