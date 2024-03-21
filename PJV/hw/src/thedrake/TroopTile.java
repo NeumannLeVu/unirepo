@@ -1,5 +1,8 @@
 package thedrake;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class TroopTile implements Tile{
     private final Troop troop;
     private final PlayingSide side;
@@ -31,6 +34,15 @@ public class TroopTile implements Tile{
     @Override
     public boolean hasTroop() {
         return true;
+    }
+
+    @Override
+    public List<Move> movesFrom(BoardPos pos, GameState state) {
+        List<Move> results = new ArrayList<>();
+        for (TroopAction troopAction : troop.actions(face)) {
+            results.addAll(troopAction.movesFrom(pos, side, state));
+        }
+        return results;
     }
 
     public TroopTile flipped() {
