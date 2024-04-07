@@ -1,0 +1,3 @@
+Tři sta třicet tři stříbrných stříkáček stříkalo přes tři sta třicet tři stříbrných střech .
+
+test accuracy: 0.98
