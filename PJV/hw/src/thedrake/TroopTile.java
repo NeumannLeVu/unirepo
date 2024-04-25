@@ -1,9 +1,10 @@
 package thedrake;
 
+import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.List;
 
-public class TroopTile implements Tile{
+public class TroopTile implements Tile, JSONSerializable{
     private final Troop troop;
     private final PlayingSide side;
     private final TroopFace face;
@@ -48,5 +49,18 @@ public class TroopTile implements Tile{
     public TroopTile flipped() {
         return face == TroopFace.AVERS ? new TroopTile(troop, side, TroopFace.REVERS)
                                        : new TroopTile(troop, side, TroopFace.AVERS);
+    }
+
+    @Override
+    public void toJSON(PrintWriter writer) {
+        writer.append("{").append(JSONKey2String("troop"));
+        troop.toJSON(writer);
+        writer.append(",");
+        writer.append(JSONKey2String("side"));
+        side.toJSON(writer);
+        writer.append(",");
+        writer.append(JSONKey2String("face"));
+        face.toJSON(writer);
+        writer.append("}");
     }
 }

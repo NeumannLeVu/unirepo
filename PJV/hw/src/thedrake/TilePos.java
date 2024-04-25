@@ -1,9 +1,15 @@
 package thedrake;
 
+import java.io.PrintWriter;
 import java.util.List;
 
-public interface TilePos {
+public interface TilePos extends JSONSerializable {
     public static final TilePos OFF_BOARD = new TilePos() {
+
+        @Override
+        public void toJSON(PrintWriter writer) {
+            writer.append(JSONString(toString()));
+        }
 
         @Override
         public int i() {
@@ -80,4 +86,6 @@ public interface TilePos {
     public TilePos stepByPlayingSide(Offset2D dir, PlayingSide side);
 
     public boolean equalsTo(int i, int j);
+
+    public void toJSON(PrintWriter writer);
 }

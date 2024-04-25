@@ -1,6 +1,8 @@
 package thedrake;
 
-public class Board {
+import java.io.PrintWriter;
+
+public class Board implements JSONSerializable{
     private final int dimension;
     private final BoardTile[][] board;
     // Konstruktor. Vytvoří čtvercovou hrací desku zadaného rozměru, kde všechny dlaždice jsou prázdné, tedy BoardTile.EMPTY
@@ -45,7 +47,7 @@ public class Board {
         for (TileAt t : ats) {
             newBoard[t.pos.i()][t.pos.j()] = t.tile;
         }
-        
+
         return new Board(dimension, newBoard);
     }
 
@@ -64,5 +66,23 @@ public class Board {
             this.tile = tile;
         }
     }
-}
 
+    @Override
+    public void toJSON(PrintWriter writer) {
+        writer.append("{")
+                .append(JSONKey2String("dimension"))
+                .append(Integer.toString(dimension))
+                .append(",");
+
+        writer.append(JSONKey2String("tiles")).append("[");
+        for (int i = 0; i < dimension(); ++i) {
+            for (int j = 0; j < dimension(); ++j) {
+                board[j][i].toJSON(writer);
+                if (i + 1 < dimension() || j + 1 < dimension()) {
+                    writer.append(",");
+                }
+            }
+        }
+        writer.append("]}");
+    }
+}

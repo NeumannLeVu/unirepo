@@ -3,8 +3,9 @@ package thedrake;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.io.PrintWriter;
 
-public class Army {
+public class Army implements JSONSerializable {
     private final BoardTroops boardTroops;
     private final List<Troop> stack;
     private final List<Troop> captured;
@@ -77,5 +78,32 @@ public class Army {
         newCaptured.add(troop);
 
         return new Army(boardTroops, stack, newCaptured);
+    }
+
+    @Override
+    public void toJSON(PrintWriter writer) {
+        writer.append("{").append(JSONKey2String("boardTroops"));
+        boardTroops.toJSON(writer);
+        writer.append(",").append(JSONKey2String("stack")).append("[");
+        int len = stack.size();
+        int cnt = 0;
+        for (Troop troop : stack) {
+            troop.toJSON(writer);
+            if (cnt < len - 1) {
+                writer.append(",");
+            }
+            cnt += 1;
+        }
+        writer.append("],").append(JSONKey2String("captured")).append("[");
+        int len2 = captured.size();
+        int cnt2 = 0;
+        for (Troop troop : captured) {
+            troop.toJSON(writer);
+            if (cnt2 < len2 - 1) {
+                writer.append(",");
+            }
+            cnt2 += 1;
+        }
+        writer.append("]}");
     }
 }

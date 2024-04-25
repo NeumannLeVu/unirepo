@@ -1,5 +1,6 @@
 package thedrake;
 
+import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -106,6 +107,11 @@ public class BoardPos implements TilePos {
     @Override
     public boolean equalsTo(int i, int j) {
         return this.i == i && this.j == j;
+    }
+
+    @Override
+    public void toJSON(PrintWriter writer) {
+        writer.append(JSONString(this.toString()));
     }
 
     @Override

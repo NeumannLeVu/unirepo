@@ -1,10 +1,15 @@
 package thedrake;
 
+import java.io.PrintWriter;
 import java.util.Collections;
 import java.util.List;
 
-public interface BoardTile extends Tile {
+public interface BoardTile extends Tile, JSONSerializable {
     BoardTile EMPTY = new BoardTile() {
+        @Override
+        public void toJSON(PrintWriter writer) {
+            writer.append(JSONString("empty"));
+        }
 
         @Override
         public boolean canStepOn() {
@@ -28,6 +33,11 @@ public interface BoardTile extends Tile {
     };
 
     BoardTile MOUNTAIN = new BoardTile() {
+        @Override
+        public void toJSON(PrintWriter writer) {
+            writer.append(JSONString("mountain"));
+        }
+
         @Override
         public boolean canStepOn() {
             return false;

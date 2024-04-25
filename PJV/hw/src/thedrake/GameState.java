@@ -1,8 +1,9 @@
 package thedrake;
 
+import java.io.PrintWriter;
 import java.util.Optional;
 
-public class GameState {
+public class GameState implements JSONSerializable {
     private final Board board;
     private final PlayingSide sideOnTurn;
     private final Army blueArmy;
@@ -206,5 +207,25 @@ public class GameState {
         }
 
         return new GameState(board, armyNotOnTurn, armyOnTurn, PlayingSide.ORANGE, result);
+    }
+
+    @Override
+    public void toJSON(PrintWriter writer) {
+        writer.append("{");
+        writer.append(JSONKey2String("result"));
+        result.toJSON(writer);
+        writer.append(",");
+
+        writer.append(JSONKey2String("board"));
+        board.toJSON(writer);
+        writer.append(",");
+
+        writer.append(JSONKey2String("blueArmy"));
+        blueArmy.toJSON(writer);
+        writer.append(",");
+
+        writer.append(JSONKey2String("orangeArmy"));
+        orangeArmy.toJSON(writer);
+        writer.append("}");
     }
 }

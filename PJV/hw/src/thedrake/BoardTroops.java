@@ -1,8 +1,9 @@
 package thedrake;
 
+import java.io.PrintWriter;
 import java.util.*;
 
-public class BoardTroops {
+public class BoardTroops implements JSONSerializable {
     private final PlayingSide playingSide;
     private final Map<BoardPos, TroopTile> troopMap;
     private final TilePos leaderPosition;
@@ -120,5 +121,31 @@ public class BoardTroops {
         Map<BoardPos, TroopTile> newTroopMap = new HashMap<>(troopMap);
         newTroopMap.remove(target);
         return new BoardTroops(playingSide, newTroopMap, leaderPosition.equals(target) ? TilePos.OFF_BOARD : leaderPosition, guards);
+    }
+
+    @Override
+    public void toJSON(PrintWriter writer) {
+        writer.append("{").append(JSONKey2String("side"));
+        playingSide.toJSON(writer);
+        writer.append(",").append(JSONKey2String("leaderPosition"));
+        leaderPosition.toJSON(writer);
+        writer.append(",").append(JSONKey2String("guards")).append(Integer.toString(guards)).append(",");
+        writer.append(JSONKey2String("troopMap")).append("{");
+
+        List<BoardPos> keys = new ArrayList<>(troopMap.keySet());
+        keys.sort(Comparator.comparing(BoardPos::toString));
+
+        int len = keys.size();
+        int cnt = 0;
+        for (BoardPos boardPos : keys) {
+            boardPos.toJSON(writer);
+            writer.append(":");
+            troopMap.get(boardPos).toJSON(writer);
+            if (cnt < len-1) {
+                writer.append(",");
+            }
+            cnt += 1;
+        }
+        writer.append("}}");
     }
 }
