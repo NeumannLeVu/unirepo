@@ -333,6 +333,24 @@ class NN(nn.Module):
         x = self.fco(x)
         return x
 
+class FirstConvoNeuNet(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.conv1 = nn.Conv2d(in_channels = 1, out_channels = 3, kernel_size = 3, padding=1) # 10 * 7 * 90
+        self.conv1_drop = nn.Dropout2d(p=0.1)
+        self.conv2 = nn.Conv2d(in_channels=3, out_channels=5, kernel_size=3) # 16 * 14 * 14
+        self.fco = nn.Linear(5*7*90, 3)
+
+    def forward(self, x):
+        x = F.relu(self.conv1(x))
+        # x = self.pool1(x)
+        x = self.conv1_drop(x)
+        x = F.relu(self.conv2(x))
+        # x = self.pool2(x)
+        x = x.flatten(start_dim = 1)
+        x = self.fco(x)
+        return x
+
 def plot_loss(epochs, train_loss, validation_loss):
     """ Plot the training and validation loss."""
     model_name = parser.parse_args().plot_name
@@ -359,7 +377,8 @@ def main():
         val_file = parser.parse_args().validation
         url_val = parser.parse_args().url_val
         val_data = Dataset(val_file, window_len, url_val)
-        model = NN(len(train_data.symbols) * window_len, 3)
+        # model = NN(len(train_data.symbols) * window_len, 3)
+        model = FirstConvoNeuNet()
         loss_fn = torch.nn.CrossEntropyLoss()
         optimizer = torch.optim.Adam(model.parameters())
         # Create model
