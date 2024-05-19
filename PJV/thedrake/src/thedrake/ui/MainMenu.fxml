@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox id="vb" alignment="CENTER" spacing="20.0" stylesheets="@MainMenuStyle.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="thedrake.ui.MainMenuController" >
+   <padding>
+      <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+   </padding>
+
+   <children>
+      <Button fx:id="pvpButton" text="Hra dvou hráčů" onAction="#onPvpPlayersButtonClick" />
+      <Button fx:id="pvcButton" text="Hra proti počítači" onAction="#onPvcButtonClick" />
+      <Button fx:id="onlineGameButton" text="Hra po internetu" onAction="#onOnlineGameButtonClick" />
+      <Button fx:id="exitButton" text="Konec" onAction="#onExitButtonClick" />
+   </children>
+</VBox>
+

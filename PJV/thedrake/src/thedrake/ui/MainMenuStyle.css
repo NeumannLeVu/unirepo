@@ -1,0 +1,24 @@
+#vb{
+    -fx-background-image: url("../../assets/TheMainMenuBackground.jpg");
+    -fx-background-repeat: no-repeat;
+    -fx-background-size: cover;
+    -fx-background-position: center center;
+    -fx-effect: dropshadow(three-pass-box, black, 30, 0.5, 0, 0);
+}
+
+.button {
+    -fx-font-size: 20px;
+    -fx-background-color: #17c529;
+    -fx-text-fill: #ffffff;
+    -fx-pref-width: 200px;
+    -fx-pref-height: 50px;
+}
+
+.button:hover {
+    -fx-background-color: #17e000;
+}
+
+.ImageView {
+    -fx-background-size: cover;
+    -fx-background-position: center;
+}
