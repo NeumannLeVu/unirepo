@@ -124,8 +124,8 @@ public class BoardView extends GridPane implements TileViewContext {
         }
 
         if (gameState.result().equals(GameResult.IN_PLAY)) {
-            if (enemyValidMoves.allMoves().isEmpty())
-                pvpGame.finishedGameWindow(gameState.armyOnTurn().side().toString());
+//            if (enemyValidMoves.allMoves().isEmpty())
+//                pvpGame.finishedGameWindow(gameState.armyOnTurn().side().toString());
             if (validMoves.allMoves().isEmpty())
                 pvpGame.finishedGameWindow(gameState.armyNotOnTurn().side().toString());
 
