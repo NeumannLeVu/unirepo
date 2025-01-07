@@ -1,3 +1,8 @@
 *.zip filter=lfs diff=lfs merge=lfs -text
 *.json filter=lfs diff=lfs merge=lfs -text
 *.csv filter=lfs diff=lfs merge=lfs -text
+NLP/hw/hw01/dataset.zip filter=lfs diff=lfs merge=lfs -text
+NLP/hw/hw01/utils/inverted_index_of_documents_cs.json filter=lfs diff=lfs merge=lfs -text
+NLP/hw/hw01/utils/inverted_index_of_documents_en.json filter=lfs diff=lfs merge=lfs -text
+VIZ/hw/02/02-homework/d.csv filter=lfs diff=lfs merge=lfs -text
+ML2/hw/02/train.csv filter=lfs diff=lfs merge=lfs -text
