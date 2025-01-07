@@ -1,0 +1,3 @@
+[submodule "BML"]
+	path = BML
+	url = git@gitlab.fit.cvut.cz:dedeckam/ni-bml-lectures.git
