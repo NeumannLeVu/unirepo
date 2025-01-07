@@ -1,5 +1,1 @@
 *.out
-*.zip# Ignore large files
-*.zip
-*.json
-*.csv
