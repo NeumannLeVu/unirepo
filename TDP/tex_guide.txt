@@ -1,0 +1,1 @@
+Guide to tex on FIT CTU servers: https://gitlab.fit.cvut.cz/groups/fit-workspaces/-/wikis/instructions_en
