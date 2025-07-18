@@ -1,0 +1,3 @@
+[submodule "thesis-template"]
+	path = thesis-template
+	url = https://gitlab.fit.cvut.cz/neumalev/thesis-template
