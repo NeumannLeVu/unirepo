@@ -1,0 +1,3 @@
+[submodule "scr"]
+	path = scr
+	url = git@gitlab.fit.cvut.cz:neumalev/mi-scr.git
