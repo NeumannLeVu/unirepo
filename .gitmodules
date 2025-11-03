@@ -1,3 +1,6 @@
 [submodule "scr"]
 	path = scr
 	url = git@gitlab.fit.cvut.cz:neumalev/mi-scr.git
+[submodule "pdd/ni-pdd-2025-neumalev"]
+	path = pdd/ni-pdd-2025-neumalev
+	url = git@gitlab.fit.cvut.cz:neumalev/ni-pdd-2025-neumalev.git
